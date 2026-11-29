@@ -1,0 +1,28 @@
+# 작업 도구가 만드는 임시 기록(대화·세션 내용이 들어 있을 수 있어 저장하지 않는다)
+.omc/
+.remember/
+
+# 작업 인계 기록(저장·push 하지 않는다)
+CHECKPOINT.md
+
+# 의존성·시험 부산물
+node_modules/
+*.log
+
+# 비밀값 파일(지금은 없음, 실수 방지용)
+.env
+.env.*
+# 개인 키·인증서
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa
+id_ed25519
+# 서비스 계정·OAuth 비밀·도구의 개인 설정
+credentials*.json
+service-account*.json
+client_secret*.json
+.claude/settings.local.json
