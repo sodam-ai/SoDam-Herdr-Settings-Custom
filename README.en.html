@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Herdr Customizer (SoDam-Herdr-Customizer)</title>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--text:#1f2328;--muted:#59616b;--line:#d9d6cd;--accent:#1d5fa8;--warnbg:#fff6df;--warnline:#c98a00;--code:#f1efe8}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--card:#1d2025;--text:#e6e6e3;--muted:#a8afb8;--line:#363b43;--accent:#84b9f5;--warnbg:#2d2613;--warnline:#d9a521;--code:#24282f}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:880px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.75rem;line-height:1.3;margin:.2em 0 .6em}
+h2{font-size:1.35rem;line-height:1.35;margin:2.4em 0 .7em;padding-bottom:.3em;border-bottom:2px solid var(--line)}
+h3{font-size:1.1rem;margin:1.8em 0 .5em}
+a{color:var(--accent)}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+blockquote{margin:1.2em 0;padding:.4em 16px;background:var(--warnbg);border-left:5px solid var(--warnline);border-radius:6px}
+code{font-family:ui-monospace,Consolas,"D2Coding",monospace;font-size:.9em;background:var(--code);padding:.1em .35em;border-radius:4px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;line-height:1.5}
+pre code{background:none;padding:0;white-space:pre;overflow-wrap:normal;word-break:normal}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;width:100%;background:var(--card);font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;min-width:6.5em}th{background:var(--code)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:.8em 0}summary{cursor:pointer;font-weight:700}
+li{margin:.25em 0}li.task{list-style:none;margin-left:-1.2em}
+@media print{body{background:#fff;color:#000}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<main>
+<h1>Herdr Customizer (SoDam-Herdr-Customizer)</h1>
+<p><a href="README.md">한국어</a> | English · Web documents: <a href="README.html">Korean HTML</a> | <a href="README.en.html">English HTML</a></p>
+<p>Document date: 2026-11-30</p>
+<blockquote>
+<p><strong>Please read this first</strong></p>
+<ul><li>This tool is <strong>still in development.</strong> Its license is the <strong>Apache License 2.0</strong> (Copyright 2026 SoDam AI Studio). For cautions about third-party material, trademarks and AI-assisted parts, read <a href="#legal">Legal, copyright, license and commercial use</a> first.</li><li>What works now is <strong>viewing (settings, keybindings, themes), the write check, and creating new theme files.</strong> Changing keybindings, changing tab shapes, and marketplace or plugin installation <strong>do not exist yet.</strong></li><li><strong>Do not press <code>Esc</code> on this tool's screen.</strong> The bottom of the screen says <code>Esc 닫기</code> (Esc closes), but the current code does not take keyboard focus when the screen opens. It has not been confirmed whether an <code>Esc</code> pressed there can reach the terminal behind it (for example, an AI that is working). To close the screen, <a href="#run">run the open command one more time</a>.</li><li><strong>Do not press <code>Ctrl+Alt+Shift+Esc</code>.</strong> It is Herdr's emergency recovery key. It sets aside the screen layout you are viewing and your keybinding file (<code>keys.json</code>) and returns to the default screen.</li></ul>
+</blockquote>
+<a id="toc"></a>
+<h2>Table of contents</h2>
+<ol><li><a href="#what">What this tool is</a></li><li><a href="#words">Words used in this document</a></li><li><a href="#status">What works and what does not</a></li><li><a href="#need">What you need before you start</a></li><li><a href="#download">How to download</a></li><li><a href="#install">How to install</a></li><li><a href="#quick">Quick start</a></li><li><a href="#run">How to run it (open and close)</a></li><li><a href="#use">How to use it</a></li><li><a href="#how">How it works</a></li><li><a href="#commands">Commands</a></li><li><a href="#update">How to update and remove it</a></li><li><a href="#changes">Change summary</a></li><li><a href="#files">Where files and documents are</a></li><li><a href="#workflow">Workflow (order of work)</a></li><li><a href="#arch">Architecture (structure)</a></li><li><a href="#security">Security and data flow</a></li><li><a href="#trouble">Troubleshooting</a></li><li><a href="#faq">FAQ (frequently asked questions)</a></li><li><a href="#legal">Legal, copyright, license and commercial use</a></li></ol>
+<a id="what"></a>
+<h2>1. What this tool is</h2>
+<p><strong>Herdr</strong> is a program that shows several terminals and AI coding tools (such as Claude Code or Codex) side by side in one window.</p>
+<p><strong>Herdr Customizer</strong> is a small screen that you open inside Herdr. In Herdr, an add-on like this is called a <strong>mod</strong>.</p>
+<p>It was started with three goals.</p>
+<ol><li>Let you change keybindings, themes and tab shapes <strong>without harming</strong> the work you do in Herdr</li><li>Make it usable even when the PC or folder location is different</li><li>Make it installable through a marketplace and as a plugin</li></ol>
+<p><strong>Note:</strong> these three are goals. Goal 2 has never been checked on another PC, and goal 3 has not been built. For goal 1, only the part that adds new theme files has been built.</p>
+<p>The GitHub repository name is <code>SoDam-Herdr-Settings-Custom</code>, and the project and installation folder name is <code>sodam-herdr-customizer</code>.</p>
+<p>The text on the tool's screen is <strong>in Korean only.</strong> This document shows each Korean label together with its meaning.</p>
+<a id="words"></a>
+<h2>2. Words used in this document</h2>
+<p>If you are new to computers, read this table first.</p>
+<div class="tw"><table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody><tr><td>Program (app)</td><td>Software that runs on a computer</td></tr><tr><td>Terminal</td><td>A window where you control the computer by typing commands</td></tr><tr><td>PowerShell</td><td>The terminal program that comes with Windows</td></tr><tr><td>Command</td><td>Text you type into a terminal and run with <code>Enter</code></td></tr><tr><td>Folder / path</td><td>A place that holds files / the address of that place</td></tr><tr><td><code>%USERPROFILE%</code></td><td>A standard way to write &quot;my Windows user folder&quot;</td></tr><tr><td>Herdr home folder</td><td>The folder where Herdr keeps its settings. Usually <code>%USERPROFILE%\.config\herdr-app</code></td></tr><tr><td>Mod</td><td>A small program folder that adds a feature to Herdr</td></tr><tr><td>Theme</td><td>A set of screen colors. One file is one theme</td></tr><tr><td>Accent color</td><td>The color that makes the current selection stand out</td></tr><tr><td>JSON</td><td>A file format used to write settings</td></tr><tr><td>Git / commit / branch</td><td>A tool that keeps change history / a saved point / a separate line of work</td></tr><tr><td>Keybinding (shortcut)</td><td>Pressing several keys together to run a feature</td></tr></tbody></table></div>
+<a id="status"></a>
+<h2>3. What works and what does not</h2>
+<p>&quot;Checked in real Herdr&quot; means a person checked it in the real Herdr (0.1.18) on the development PC.</p>
+<div class="tw"><table><thead><tr><th>Feature</th><th>Built</th><th>Checked in real Herdr</th></tr></thead><tbody><tr><td>Open the tool screen (command)</td><td>Yes</td><td>Checked</td></tr><tr><td>View the Overview, Keys, Settings, Themes and Safety tabs</td><td>Yes</td><td>Checked by eye. Not every case was checked</td></tr><tr><td>Search keybindings</td><td>Yes</td><td>No separate record of checking it</td></tr><tr><td>Write check</td><td>Yes</td><td>Checked (passed)</td></tr><tr><td>Create a theme copy</td><td>Yes</td><td>Checked (file created, shown in the list)</td></tr><tr><td>Create an accent color theme (6 colors)</td><td>Yes</td><td><strong>Not checked</strong> (automated tests and temporary environment only)</td></tr><tr><td>Apply the new theme and go back to the previous one</td><td>You do it in Herdr settings</td><td><strong>Not checked</strong></td></tr><tr><td>Close by running the open command again</td><td>Described in the Herdr guide</td><td><strong>Not checked with this tool</strong></td></tr><tr><td>A close button on the screen</td><td>None</td><td>-</td></tr><tr><td>Change keybindings or settings</td><td><strong>None</strong></td><td>-</td></tr><tr><td>Change tab shapes</td><td><strong>None</strong></td><td>-</td></tr><tr><td>Export and import your settings</td><td>Only the checking code exists; <strong>not on the screen</strong></td><td>-</td></tr><tr><td>Marketplace or plugin installation</td><td><strong>None</strong></td><td>-</td></tr></tbody></table></div>
+<p><strong>Note:</strong> the fixes merged on 2026-11-30 (save failure message, handling of special names, emergency recovery key check) were checked with automated tests and the Herdr check in a temporary environment. <strong>They were not checked by eye on a real Herdr screen.</strong></p>
+<a id="need"></a>
+<h2>4. What you need before you start</h2>
+<h3>What a user needs</h3>
+<div class="tw"><table><thead><tr><th>Item</th><th>Required?</th><th>Description</th></tr></thead><tbody><tr><td>Windows PC (x86_64)</td><td>Required</td><td>Development and checks were done on Windows 11 only</td></tr><tr><td>Herdr desktop app (<code>herdr-app</code>)</td><td>Required</td><td>The checked version is <strong>0.1.18</strong></td></tr><tr><td>Windows PowerShell</td><td>Required</td><td>Comes with Windows. The checked version is 5.1</td></tr><tr><td>This project folder</td><td>Required</td><td>See <a href="#download">How to download</a></td></tr><tr><td>The file <code>themes/atom-one-dark.json</code></td><td>Required to create themes</td><td>A theme that Herdr ships. Without it, themes cannot be created</td></tr></tbody></table></div>
+<h3>What only developers need</h3>
+<div class="tw"><table><thead><tr><th>Item</th><th>Description</th></tr></thead><tbody><tr><td>Node.js</td><td>Needed only to run the automated tests. The checked version is 26.7.0; other versions were not checked</td></tr><tr><td>Git</td><td>Needed to get the repository with <code>git clone</code> or to look at the change history</td></tr></tbody></table></div>
+<p>You do <strong>not</strong> need Node.js to <strong>use</strong> the tool. There are no extra libraries to download. It is not for phones or tablets. It was not tested on Mac or Linux, so support for them cannot be claimed.</p>
+<a id="download"></a>
+<h2>5. How to download</h2>
+<h3>5-1. Herdr desktop app</h3>
+<ol><li>In a web browser, open Herdr's official download page <code>https://herdr.dev/download/</code>.</li><li>Follow the instructions for <strong>Windows</strong>. On 2026-11-30 the command shown on that page was:</li></ol>
+<pre><code>powershell -c &quot;irm https://releases.herdr.dev/app/install.ps1 | iex&quot;</code></pre>
+<p><strong>Know this before you run it.</strong></p>
+<ul><li>This command <strong>downloads an installation script from the internet and runs it immediately.</strong> Make sure the address is <code>releases.herdr.dev</code>, and look at the latest official instructions again before running it. If you are unsure, open that address in a browser and read the script first.</li><li>While writing this document, the command above was not run and the script was not reviewed. The version it installs may differ from 0.1.18.</li><li>Herdr has a <strong>desktop app</strong> and a separate <strong>terminal edition (Herdr TUI)</strong> with different installation addresses. <code>https://herdr.dev/install.ps1</code> is for the terminal edition. This tool needs the <strong>desktop app</strong>.</li></ul>
+<ol start="3"><li>After installation, open a <strong>new PowerShell window</strong> and check:</li></ol>
+<pre><code>herdr-app --version</code></pre>
+<p>If you see <code>herdr-app</code> followed by a version number, you are ready.</p>
+<h3>5-2. Herdr Customizer</h3>
+<p>The official repository address is <code>https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom</code>. <strong>If the repository has no files, it has not been uploaded yet.</strong> Do not install a folder obtained from another address.</p>
+<p><strong>The easiest way (ZIP)</strong></p>
+<ol><li>Open the address above in a browser.</li><li>Press the green <code>Code</code> button and choose <code>Download ZIP</code>.</li><li>Right-click the downloaded ZIP file and choose to extract it.</li><li>In the extracted folder, the place where <code>README.md</code> and the <code>herdr-mod</code> folder appear together is the <strong>project folder.</strong></li></ol>
+<p><strong>With Git</strong></p>
+<pre><code>git clone https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom.git
+cd SoDam-Herdr-Settings-Custom</code></pre>
+<a id="install"></a>
+<h2>6. How to install</h2>
+<p>Installation means <strong>copying one mod folder into the Herdr home folder.</strong> It does not change your settings file (<code>settings.json</code>), your keybinding file (<code>keys.json</code>), or your current theme.</p>
+<p>Check these before you start.</p>
+<ul><li>Do it when you have no urgent work.</li><li>If it is already installed, do not use these steps; see <a href="#update">How to update</a>.</li><li>In File Explorer, open <strong>the folder that contains this README</strong>, then <code>Shift</code> + right-click an empty area to open a PowerShell window. (The menu name can differ between Windows versions. You can also open a window and move there with <code>cd &quot;path of the project folder&quot;</code>.)</li></ul>
+<h3>6-1. Check it in a temporary folder first</h3>
+<p>Copy the whole block below, paste it into the PowerShell window and press <code>Enter</code>. It does not touch your real Herdr home folder. The temporary folder stays after the check.</p>
+<pre><code>if ($env:HERDR_APP_HOME) { Write-Host 'STOP: HERDR_APP_HOME is already set' } else {
+  $src = Join-Path (Get-Location) 'herdr-mod\sodam-herdr-customizer'
+  $trial = Join-Path $env:TEMP ('customizer-check-' + [guid]::NewGuid().ToString('N'))
+  $trialMod = Join-Path $trial 'mods\sodam-herdr-customizer'
+  New-Item -ItemType Directory -Path $trialMod | Out-Null
+  Copy-Item -Path (Join-Path $src '*.js'), (Join-Path $src 'mod.json') -Destination $trialMod
+  Set-Content -Path (Join-Path $trial 'keys.json') -Value '{ &quot;global&quot;: {} }' -Encoding ascii
+  $env:HERDR_APP_HOME = $trial
+  herdr-app check $trialMod
+  Remove-Item Env:\HERDR_APP_HOME
+}</code></pre>
+<ul><li>Continue only if the result shows <strong><code>check passed</code></strong> with no warning (warn) and no error.</li><li>If you see <code>STOP</code>, this PC is set to use a separate Herdr home folder. Stop the installation.</li><li>For any other result, stop and see <a href="#trouble">Troubleshooting</a>.</li></ul>
+<h3>6-2. Copy it into your real Herdr</h3>
+<p>Run this in the <strong>same PowerShell window</strong>.</p>
+<pre><code>$dest = Join-Path $env:USERPROFILE '.config\herdr-app\mods\sodam-herdr-customizer'
+if (-not $src) { Write-Host 'STOP: run step 6-1 first in this window' }
+elseif (Test-Path $dest) { Write-Host 'STOP: already installed' }
+else {
+  New-Item -ItemType Directory -Path $dest | Out-Null
+  Copy-Item -Path (Join-Path $src '*.js'), (Join-Path $src 'mod.json') -Destination $dest
+  Write-Host ('COPIED files: ' + (Get-ChildItem $dest -File).Count)
+}</code></pre>
+<p><code>COPIED files: 19</code> means the copy is complete.</p>
+<p><strong>Important:</strong> do not drag the whole folder over, and do not copy with <code>-Recurse</code>. Temporary record folders made by development tools could come along. This actually happened once during development. After installation, Herdr may add files such as <code>jsconfig.json</code> and <code>gpui-kit.d.ts</code> to the folder; this is normal.</p>
+<a id="quick"></a>
+<h2>7. Quick start</h2>
+<p>After installing, just follow these steps. They are <strong>view only</strong>, so they create no files.</p>
+<ol><li>Start the Herdr app.</li><li>In Herdr, open an <strong>empty new tab</strong> with <code>Ctrl+Shift+T</code>. (If you changed this shortcut, open a new tab the way you usually do.) Keeping that empty tab in view while you open and close the tool lowers the chance of affecting a terminal that is working.</li><li>In a <strong>PowerShell window opened outside Herdr</strong>, type:</li></ol>
+<pre><code>herdr-app do mod.open --name sodam-herdr-customizer</code></pre>
+<ol start="4"><li>When the &quot;허더 커스터마이저&quot; screen appears in Herdr, click the tabs at the top (개요 Overview, 단축키 Keys, 설정 Settings, 테마 Themes, 안전 Safety) and look around.</li><li>To close it, run <strong>the same command as in step 3 once more.</strong> Check with your eyes that the screen closed. Do not press <code>Esc</code>.</li></ol>
+<a id="run"></a>
+<h2>8. How to run it (open and close)</h2>
+<div class="tw"><table><thead><tr><th>What you want</th><th>How</th></tr></thead><tbody><tr><td>Open</td><td><code>herdr-app do mod.open --name sodam-herdr-customizer</code></td></tr><tr><td>Close</td><td>Run the same command one more time</td></tr></tbody></table></div>
+<ul><li>The Herdr guide says that running <code>mod.open</code> again closes it. <strong>There is no record yet of actually checking this close action with this tool.</strong></li><li>If it does not close, do not press <code>Esc</code> and do not repeat the command many times. See <a href="#trouble">Troubleshooting</a>.</li><li>Installing does not add any button to the Herdr screen. It also does not connect any shortcut to open the tool.</li><li>Opening it by name from Herdr's command palette has not been confirmed.</li></ul>
+<a id="use"></a>
+<h2>9. How to use it</h2>
+<h3>9-1. Top of the screen</h3>
+<ul><li><strong>기존 설정은 안 바꿈</strong> (existing settings are not changed): shows that this tool does not change Herdr's existing settings, keybindings or themes.</li><li>Status on the right: one of <code>쓰기 점검 전</code> (not checked yet), <code>쓰기 점검 통과 기록 있음</code> (a passing write check is on record) or <code>쓰기 점검 실패</code> (write check failed).</li></ul>
+<h3>9-2. 개요 (Overview) tab</h3>
+<p>Shows the Herdr version, the number of keybindings, the number of settings displayed, and the number of items this tool has added.</p>
+<h3>9-3. 단축키 (Keys) tab</h3>
+<ul><li>Shows Herdr's current keybindings by section. <strong>There is no feature to change them.</strong></li><li>Type a key name or an action name in the box at the top to filter. Examples: <code>ctrl+shift+t</code>, <code>tab.new</code></li><li>The tags on the right mean the following.</li></ul>
+<div class="tw"><table><thead><tr><th>Tag</th><th>Meaning</th></tr></thead><tbody><tr><td>세션키퍼가 연결 / 오케스트레이션 관리가 연결 (linked by Session Keeper / Orchestration Manager)</td><td>A key made by another tool. Change it in that tool</td></tr><tr><td>모드 열기 키(다른 도구 몫) (a key that opens a mod, owned by another tool)</td><td>A key that opens another mod</td></tr><tr><td>이 도구가 넣음 (added by this tool)</td><td>A key in this tool's record. There is currently no feature that adds keys</td></tr><tr><td>주의: 터미널 입력·실행 계열 (caution: types into or runs things in a terminal)</td><td>An action that types text into a terminal or needs your confirmation</td></tr></tbody></table></div>
+<p><strong>Be careful when sharing your screen:</strong> the text that a keybinding is set to type automatically (<code>send:</code>) is shown as it is. If you put something like a password there, it will be exposed in screen sharing or screenshots.</p>
+<h3>9-4. 설정 (Settings) tab</h3>
+<p>Shows the values Herdr reports for zoom, alert sounds, fonts, font size and weight, ligatures, line height, cell width, scroll speed, minimum text contrast, theme, appearance mode and color overrides. It is <strong>view only.</strong> Other settings are reported as a count; some path-type settings (program, work folder and sound file paths) are not included even in the count.</p>
+<h3>9-5. 안전 (Safety) tab and the write check</h3>
+<p>Before you can create a theme, you must pass the <strong>write check.</strong> It confirms that Herdr's file saving rules (create a new file only if none exists, replace a file only if its content still matches) work as the guide says.</p>
+<ol><li>On the <code>안전</code> tab, press <code>쓰기 점검 실행</code> (start write check). Only an explanation appears.</li><li>Read it, then press <code>점검 실행</code> (run check).</li><li>Each item shows <code>통과</code> (passed) or <code>실패</code> (failed).</li></ol>
+<p>The check creates <strong>one file, <code>customizer-selftest.tmp</code>,</strong> in the Herdr home folder, and it stays there. When the Herdr version changes, you must run the check again. If it does not pass, the tool works in read-only mode.</p>
+<h3>9-6. 테마 (Themes) tab: creating an accent color theme</h3>
+<p>Based on <code>themes/atom-one-dark.json</code>, it makes a new theme file that <strong>adds only 2 colors: the accent color and the text color on top of the accent.</strong> The original file is not changed, and neither is your current theme.</p>
+<div class="tw"><table><thead><tr><th>Button</th><th>File created</th><th>Accent color</th></tr></thead><tbody><tr><td>파랑 (blue)</td><td><code>themes/sc-blue.json</code></td><td><code>#61afef</code></td></tr><tr><td>보라 (purple)</td><td><code>themes/sc-purple.json</code></td><td><code>#c678dd</code></td></tr><tr><td>초록 (green)</td><td><code>themes/sc-green.json</code></td><td><code>#98c379</code></td></tr><tr><td>주황 (orange)</td><td><code>themes/sc-orange.json</code></td><td><code>#e5a05c</code></td></tr><tr><td>분홍 (pink)</td><td><code>themes/sc-pink.json</code></td><td><code>#f28fad</code></td></tr><tr><td>청록 (teal)</td><td><code>themes/sc-teal.json</code></td><td><code>#56b6c2</code></td></tr></tbody></table></div>
+<p><strong>Blue may show no visible difference.</strong> A check during development found that the original theme's accent is already the same blue; only the text color on the accent differed.</p>
+<p>The order is as follows.</p>
+<ol><li>Pressing a color button shows a <strong>preview only.</strong> Nothing is saved yet.</li><li>Check the file name and the color contrast. If contrast against the original background is lower than 4.5:1, it is not created. This calculation looks at only one color, the original terminal background.</li><li>Press <code>만들기</code> (create) to save. Press <code>취소</code> (cancel) and nothing is created.</li></ol>
+<p><strong>Know this before creating: this tool cannot delete files.</strong> A created file stays. If a different file with the same name already exists, it is not overwritten.</p>
+<h3>9-7. Applying the new theme and going back</h3>
+<p>You apply it <strong>yourself in the Herdr settings screen.</strong> The apply and restore steps below <strong>have not been checked in real Herdr yet.</strong></p>
+<ol><li>Before choosing, <strong>write down the name of the theme currently selected.</strong></li><li>In the <code>Look</code> screen of Herdr settings, where the theme pictures are grouped, choose the new theme under the <code>Dark</code> heading. The name may appear with a space, such as <code>sc pink</code>.</li><li>The <code>Dark</code> <strong>button</strong> under <code>Appearance</code> <strong>is something different.</strong> Pressing it changes the light/dark mode setting (<code>settings.json</code>).</li><li>To go back, choose the theme you wrote down in the same list.</li><li>If you cannot read the screen, type the command below in PowerShell, then choose the theme you wrote down.</li></ol>
+<pre><code>herdr-app do app.theme --name graphite</code></pre>
+<p><code>graphite</code> is a dark theme included in Herdr. This command <strong>really changes the theme.</strong> It has never been run and checked in this tool's situation.</p>
+<h3>9-8. Creating a theme copy (experimental)</h3>
+<p>It copies <code>atom-one-dark</code> exactly, colors included, into <code>themes/customizer-atom-one-dark-copy.json</code>. It was built to check whether Herdr accepts a new theme file. You do not need to press it.</p>
+<a id="how"></a>
+<h2>10. How it works</h2>
+<h3>When the screen opens</h3>
+<ol><li>It receives the settings, keybindings and theme list that Herdr reports.</li><li>It <strong>only reads</strong> <code>customizer-owned.json</code> (if present), <code>keys.json</code> and <code>customizer-selftest.tmp</code> (if present).</li><li>It draws the screen. <strong>Nothing is saved at this point.</strong></li></ol>
+<h3>When it saves</h3>
+<p>There are two kinds of saving buttons (write check, create new theme). Both run only after you <strong>see an explanation or preview and press once more.</strong> When creating a new theme, all of these are checked. The numbers only separate the items; they are not the exact order in which the code runs them.</p>
+<ol><li>Is it one of the 7 fixed file names (6 accent colors + 1 copy)?</li><li>Does the content match the theme format and the size limit (8KB)?</li><li>Is it the same content as the preview you confirmed?</li><li>Is the write check record a pass for this Herdr home folder and this Herdr version?</li><li>Is no other save in progress (only one at a time)?</li><li>Create the file only if no file with that name exists</li><li>Read it back after saving and check the content</li><li>Check that the name appears in Herdr's theme list</li></ol>
+<a id="commands"></a>
+<h2>11. Commands</h2>
+<h3>For users</h3>
+<div class="tw"><table><thead><tr><th>Command</th><th>What it does</th><th>Does anything change?</th></tr></thead><tbody><tr><td><code>herdr-app --version</code></td><td>Shows the Herdr version</td><td>No</td></tr><tr><td><code>herdr-app status</code></td><td>Shows the state of the Herdr window and any errors</td><td>No</td></tr><tr><td><code>herdr-app check &quot;path of mod folder&quot;</code></td><td>Loads a mod once and reports problems. Use it with a temporary folder as in <a href="#install">6-1</a></td><td>The startup code of the checked mod runs</td></tr><tr><td><code>herdr-app do mod.open --name sodam-herdr-customizer</code></td><td>Opens the tool; running it again closes it</td><td>Screen only</td></tr><tr><td><code>herdr-app do app.theme --name graphite</code></td><td>Changes the dark theme to <code>graphite</code> (emergency use)</td><td><strong>Yes, the theme changes</strong></td></tr></tbody></table></div>
+<h3>For developers</h3>
+<p>Run these in the project folder.</p>
+<div class="tw"><table><thead><tr><th>Command</th><th>What it does</th><th>Caution</th></tr></thead><tbody><tr><td><code>npm test</code></td><td>Automated tests (<code>tests/*.test.mjs</code>)</td><td>257 passed on 2026-11-30</td></tr><tr><td><code>npm run test:compat</code></td><td>Compatibility test with Session Keeper and Orchestration</td><td>Both project folders are needed. It <strong>runs those projects' installation scripts against a temporary home folder.</strong> If that code has changed, read it before running</td></tr></tbody></table></div>
+<p>No lint, type check or build step is set up in this project.</p>
+<h3>How to run the tests, step by step (developers)</h3>
+<ol><li>Install Node.js (the checked version is 26.7.0).</li><li>Open PowerShell in the project folder.</li><li>Type <code>npm test</code>. It passed if <code>fail 0</code> appears at the end.</li><li>There are no extra packages, so <code>npm install</code> is not needed.</li></ol>
+<h3>Environment variables</h3>
+<p><strong>A user who installs and uses the tool has no environment variable to set.</strong> There is also no API key or <code>.env</code> file.</p>
+<div class="tw"><table><thead><tr><th>Name</th><th>Who uses it</th><th>Description</th></tr></thead><tbody><tr><td><code>HERDR_APP_HOME</code></td><td>Herdr</td><td>Herdr's variable that changes the Herdr home folder. Used briefly in the <a href="#install">6-1</a> check. If it is already set, the installation steps stop</td></tr><tr><td><code>CUSTOMIZER_SIBLINGS</code></td><td>Developer tests</td><td>The parent folder where <code>npm run test:compat</code> looks for the Session Keeper and Orchestration folders. If unset, the parent of the project folder is used</td></tr></tbody></table></div>
+<h3>Build and deployment</h3>
+<ul><li><strong>There is no build.</strong> The <code>.js</code> files and <code>mod.json</code> are used as they are.</li><li>It is not published as an npm package (<code>private</code> is <code>true</code> in <code>package.json</code>).</li><li>There is no server or website deployment. There is also no command line (CLI) deployment tool for this tool.</li><li>The way to distribute it is to get the folder from the GitHub repository and <a href="#install">install</a> it. There is no marketplace or plugin package yet.</li><li>No Release has been made at present.</li></ul>
+<a id="update"></a>
+<h2>12. How to update and remove it</h2>
+<p><strong>There is no automatic update and no update notice.</strong> This project also has no update program for beginners.</p>
+<p>The update and removal steps below are the basic way of moving files. <strong>There is no record of testing them from start to finish with this tool.</strong></p>
+<h3>Removing (taking the mod out)</h3>
+<ol><li>Close the tool screen.</li><li>In the File Explorer address bar, type <code>%USERPROFILE%\.config\herdr-app\mods</code>.</li><li>Move the <code>sodam-herdr-customizer</code> folder <strong>somewhere outside the <code>mods</code> folder</strong> (for example, a backup folder on the desktop). Do not just rename it inside <code>mods</code>; Herdr may treat it as a new mod.</li><li>Tidy up the moved folder only after you confirm there is no problem.</li></ol>
+<p>Files that the tool created <strong>stay in the Herdr home folder</strong> even after you take the mod out.</p>
+<div class="tw"><table><thead><tr><th>File that may remain</th><th>May you delete it?</th></tr></thead><tbody><tr><td><code>customizer-selftest.tmp</code></td><td>Only if the file contains the text <code>SoDam-Herdr-Customizer 쓰기 점검 기록</code> (write check record)</td></tr><tr><td><code>themes\sc-*.json</code> with one of the 6 names in the table above</td><td>Only if you are sure this tool made it and you are not using that theme now</td></tr><tr><td><code>themes\customizer-atom-one-dark-copy.json</code></td><td>Same as above</td></tr></tbody></table></div>
+<p>Do not delete <code>atom-one-dark.json</code>. Do not delete a file if you do not know what it is.</p>
+<h3>Updating</h3>
+<ol><li>Back up the old mod folder with removal steps 1 to 3 above.</li><li>In the new version's folder, follow <a href="#install">How to install</a> from the beginning.</li><li>If there is a problem, move the new folder outside <code>mods</code> and put the backed-up old folder back in its original place.</li></ol>
+<p>When the Herdr app itself is updated, you must <strong>run the write check again</strong> on the <code>안전</code> tab.</p>
+<a id="changes"></a>
+<h2>13. Change summary</h2>
+<p>This project has no version number or release yet. Below is a summary by date. Click a title to expand it.</p>
+<details>
+<summary>2026-11-30 · Fixes merged, checks, license chosen</summary>
+<ul><li>Chose the <strong>Apache License 2.0</strong> (Copyright 2026 SoDam AI Studio) and added the <code>LICENSE</code> file.</li><li>Fixed: the tool could say &quot;the file is unchanged&quot; even when saving a new file failed partway.</li><li>Fixed: special names such as <code>constructor</code> and <code>__proto__</code> were handled wrongly in the settings check, the settings screen, keybinding tags and the change preview.</li><li>Fixed: the settings import check could be passed by writing the emergency recovery key in a different order or with an alias.</li><li>Added the user guide (Korean and English), third-party notices and copies of third-party licenses.</li><li>Ran the full tests and an in-house security review, and added rules that exclude private key and certificate files.</li></ul>
+</details>
+<details>
+<summary>2026-11-28 to 11-29 · Screen cleanup and installation</summary>
+<ul><li>Fixed the wide name column so that only the theme list uses it, and restored a missing guidance sentence.</li><li>Put the screen improvements into the installation on the development PC and checked them by eye.</li><li>Changed the color used for the apply test from blue to pink. Blue showed no visible difference from the original.</li><li>Identified the risk of closing this tool with <code>Esc</code> and decided not to use <code>Esc</code> during tests.</li></ul>
+</details>
+<details>
+<summary>2026-11-27 · Accent themes and save protection</summary>
+<ul><li>Added creation of accent color themes in 6 fixed colors.</li><li>Added a lock so saves do not overlap, a re-check of the write check record, and a protection that does not save settings files when Herdr's response cannot be confirmed.</li><li>Fixed the layout, text size and guidance text of the theme screen.</li></ul>
+</details>
+<details>
+<summary>2026-11-20 to 11-26 · First stage</summary>
+<ul><li>Built the read-only screen, the limit on writable files, the write check, safe saving and the change preview.</li><li>Added theme copy creation and checked it in real Herdr 0.1.18.</li><li>Made the first Git saved point on 11-26.</li><li>In this period, showing delete commands on the screen was removed; the decision was to show only the file location.</li></ul>
+</details>
+<a id="files"></a>
+<h2>14. Where files and documents are</h2>
+<h3>Project folder</h3>
+<div class="tw"><table><thead><tr><th>Location</th><th>Content</th></tr></thead><tbody><tr><td><code>README.md</code>, <code>README.en.md</code></td><td>User guide (Korean, English)</td></tr><tr><td><code>README.html</code>, <code>README.en.html</code></td><td>Web documents with the same content. Double-click to open in a browser</td></tr><tr><td><code>herdr-mod/sodam-herdr-customizer/</code></td><td>The 19 mod files to install (18 <code>.js</code> files + <code>mod.json</code>)</td></tr><tr><td><code>tests/</code></td><td>Automated test code and test data</td></tr><tr><td><code>package.json</code></td><td>Settings for development test commands</td></tr><tr><td><code>LICENSE</code></td><td>The license of this project (Apache License 2.0)</td></tr><tr><td><code>THIRD-PARTY-NOTICES.md</code></td><td>Record of third-party material and software used together (Korean and English)</td></tr><tr><td><code>licenses/</code></td><td>Copies of <strong>third-party</strong> license texts (Apache 2.0 of the Herdr repository, One Dark MIT)</td></tr><tr><td><code>.gitignore</code></td><td>Rules for files not to put in Git</td></tr></tbody></table></div>
+<h3>Herdr home folder (<code>%USERPROFILE%\.config\herdr-app</code>)</h3>
+<div class="tw"><table><thead><tr><th>File</th><th>What this tool does</th></tr></thead><tbody><tr><td><code>mods\sodam-herdr-customizer\</code></td><td>Installation location (copied by the user)</td></tr><tr><td><code>settings.json</code></td><td>Not read or written directly. Values on screen are reported by Herdr</td></tr><tr><td><code>keys.json</code></td><td>Read only</td></tr><tr><td><code>themes\atom-one-dark.json</code></td><td>Read only</td></tr><tr><td><code>customizer-selftest.tmp</code></td><td>Created or updated during the write check</td></tr><tr><td><code>themes\sc-&lt;color&gt;.json</code></td><td>Newly created after you choose a color and confirm</td></tr><tr><td><code>themes\customizer-atom-one-dark-copy.json</code></td><td>Newly created after you press the copy button and confirm</td></tr><tr><td><code>customizer-owned.json</code></td><td>Read if present. The current screen does not create it</td></tr></tbody></table></div>
+<p>The &quot;places this tool can write&quot; list on the screen also names settings, keybinding, ownership list, profile and backup files. <strong>That is the range allowed in the code; what the current screen actually writes is only the check file and new theme files.</strong></p>
+<a id="workflow"></a>
+<h2>15. Workflow (order of work)</h2>
+<h3>User flow</h3>
+<pre><code>Install (temporary check → copy)
+  → prepare an empty tab
+  → open command
+  → view: Overview / Keys / Settings / Themes
+  → (only to create a theme) Safety tab: start write check → run check
+  → Themes tab: choose color → preview → create
+  → (only to apply) write down current theme name → choose in Herdr settings → check → restore
+  → close command</code></pre>
+<h3>Development flow</h3>
+<pre><code>Write the test first (see it fail) → change code → npm test → herdr-app check in a temporary folder
+  → local commit → install after approval → check the real screen</code></pre>
+<p>Development was done with help from AI tools. Some commits in the Git history carry a co-author line.</p>
+<a id="arch"></a>
+<h2>16. Architecture (structure)</h2>
+<pre><code>User
+  │ click
+  ▼
+main.js (screen) ── accent-view.js (draws color buttons and preview)
+  │
+  ├─ view: view-model.js ─ rules.js · owned.js · drift.js
+  │
+  ├─ write check: write-check.js ─ selftest.js ─┐
+  │                                             │
+  └─ create theme: accent-theme.js · theme-copy.js
+                     └ preview.js ─ safe-write.js ┘
+                                    │
+           paths.js (limits writable places) · write-lock.js (one at a time)
+                                    │
+                          herdr-io.js (Herdr's read and write functions)
+                                    ▼
+                          Herdr home folder</code></pre>
+<div class="tw"><table><thead><tr><th>File</th><th>Role</th></tr></thead><tbody><tr><td><code>mod.json</code></td><td>Mod name and window size (a dialog 960 wide)</td></tr><tr><td><code>main.js</code></td><td>Screen and buttons</td></tr><tr><td><code>view-model.js</code></td><td>Calculates what the screen shows</td></tr><tr><td><code>accent-view.js</code></td><td>Color buttons, preview, apply guidance</td></tr><tr><td><code>accent-theme.js</code></td><td>Calculates accent theme content and requests creation</td></tr><tr><td><code>theme-copy.js</code></td><td>The shared protected path for creating a new theme file</td></tr><tr><td><code>preview.js</code></td><td>Applies only content identical to the confirmed preview</td></tr><tr><td><code>safe-write.js</code></td><td>Compare, save, back up, check after saving</td></tr><tr><td><code>write-check.js</code>, <code>selftest.js</code></td><td>Write check and record checking</td></tr><tr><td><code>write-lock.js</code></td><td>Keeps saves from overlapping</td></tr><tr><td><code>paths.js</code></td><td>Limits which files can be written</td></tr><tr><td><code>herdr-io.js</code></td><td>Connects to Herdr's file functions</td></tr><tr><td><code>rules.js</code></td><td>Rules that judge risky actions and settings</td></tr><tr><td><code>owned.js</code>, <code>drift.js</code></td><td>List of items the tool added, and comparison of differences</td></tr><tr><td><code>keys-patch.js</code></td><td>Code that edits the keybinding file line by line. The screen has no editing feature</td></tr><tr><td><code>profile.js</code></td><td>Checks for exporting and importing settings. <strong>Not connected to the screen</strong></td></tr><tr><td><code>verdict.js</code></td><td>Code that waits for Herdr's save error notice. <strong>Not connected to the screen</strong></td></tr></tbody></table></div>
+<p>The mod uses the <code>gpui-kit</code>, <code>gpui-base</code> and <code>herdr</code> modules that Herdr provides. These modules are not included in this project.</p>
+<a id="security"></a>
+<h2>17. Security and data flow</h2>
+<h3>Where data goes</h3>
+<pre><code>Files in the Herdr home folder ──read──▶ mod (inside my PC) ──show──▶ my screen
+                                          │
+                                          └─(only after confirmation)─▶ new file in the Herdr home folder
+Sending over the internet: none in the mod code</code></pre>
+<ul><li><strong>No network access, program execution or file deletion calls were found</strong> in the mod code (based on code search).</li><li>There is no login, account, password, token, database or server.</li><li>This mod does not collect or send usage records. <strong>How the Herdr app itself handles data</strong> is outside this document. Check Herdr's privacy notice (<code>https://herdr.dev/privacy/</code>). It was not reviewed while writing this document.</li><li>The official Herdr repository describes mods as <strong>trusted code that is not sandboxed,</strong> and says mods can run programs, read files and use the network. Install only mods whose source you trust.</li></ul>
+<h3>Protections built, and how far they were checked</h3>
+<div class="tw"><table><thead><tr><th>Protection</th><th>How it was checked</th></tr></thead><tbody><tr><td>Write only to fixed files</td><td>Automated tests, random path test</td></tr><tr><td>Save only the confirmed preview</td><td>Automated tests</td></tr><tr><td>No theme creation before the write check passes</td><td>Automated tests, fake screen test</td></tr><tr><td>No overwriting existing files; one save at a time</td><td>Disk test in a temporary folder (imitating how Herdr saves)</td></tr><tr><td>Theme file format and size check</td><td>Automated tests, unusual input tests</td></tr></tbody></table></div>
+<p>This was an <strong>in-house review</strong>, not an external security audit or certification.</p>
+<h3>Known limits and risks</h3>
+<ul><li>The write check record is <strong>a guard against mistakes, not authentication against forgery.</strong> Any person or program that can write to the home folder can make a record.</li><li>If the <code>themes</code> folder is a link (junction) that points somewhere else, <strong>a new theme file is created outside the Herdr home folder.</strong> This was reproduced in a temporary folder. Nothing was overwritten.</li><li>There is no audit log (a record of who changed what and when).</li><li>Error messages may show folder paths on your PC, including your user name. Check before sharing your screen.</li><li>A folder installed before the code fixed on 2026-11-30 has the old code. See <a href="#update">How to update</a>.</li><li>If the values Herdr reports are abnormally empty, part of the screen can stop. According to Herdr's type definitions this should not happen, and no real occurrence has been confirmed.</li></ul>
+<a id="trouble"></a>
+<h2>18. Troubleshooting</h2>
+<p><strong>General rule:</strong> if the result is not what you expected, <strong>stop.</strong> Do not repeat the same button or command, and check the content before deleting any file.</p>
+<h3>Installing and running</h3>
+<div class="tw"><table><thead><tr><th>Symptom</th><th>What to check</th></tr></thead><tbody><tr><td>An error that the <code>herdr-app</code> command cannot be found</td><td>Try a new PowerShell window. Check that the Herdr <strong>desktop app</strong> is installed</td></tr><tr><td><code>STOP: HERDR_APP_HOME is already set</code></td><td>Your environment sets a separate home folder. Do not use these installation steps</td></tr><tr><td><code>STOP: already installed</code></td><td>It is already installed. See <a href="#update">How to update</a></td></tr><tr><td><code>STOP: run step 6-1 first in this window</code></td><td>Run 6-2 in the same window right after 6-1</td></tr><tr><td><code>check passed</code> does not appear</td><td>Do not copy; stop. Write down your Herdr version and the error text</td></tr><tr><td>The screen does not open</td><td>Check <code>errors</code> in <code>herdr-app status</code>. Check that the installed folder is named <code>sodam-herdr-customizer</code></td></tr><tr><td>The screen does not close</td><td>Do not press <code>Esc</code>. Do not keep repeating the command. Check what is open in <code>overlays</code> in <code>herdr-app status</code>. Before quitting Herdr, check your work in progress</td></tr><tr><td>You pressed <code>Esc</code> by mistake</td><td>Check that work in the terminal behind was not stopped</td></tr><tr><td>You pressed <code>Ctrl+Alt+Shift+Esc</code> by mistake</td><td>Check whether files with <code>.reset-time</code> in their name appeared in the Herdr home folder. Your previous layout and <code>keys.json</code> were set aside under those names. Do not delete them</td></tr></tbody></table></div>
+<h3>Messages shown on the screen</h3>
+<p>The screen shows these messages in Korean. Match the Korean text.</p>
+<div class="tw"><table><thead><tr><th>Message (part) and meaning</th><th>What to do</th></tr></thead><tbody><tr><td>먼저 쓰기 점검을 통과해야 합니다 (pass the write check first)</td><td>Run the check on the <code>안전</code> tab</td></tr><tr><td>업데이트돼서 쓰기 점검을 다시 해야 합니다 (updated, so run the write check again)</td><td>The Herdr version changed. Run the check again</td></tr><tr><td>점검 파일이 이미 있지만 … 생성이 확인된 기록이 아니어서 (the check file exists but is not a confirmed record)</td><td>Open the file location shown and check the content. Delete it yourself and check again only if it says <code>SoDam-Herdr-Customizer 쓰기 점검 기록</code>. Otherwise do not delete it</td></tr><tr><td>점검 기록이 통과 상태가 아닙니다 (the check record is not a pass)</td><td>Run the check again on the <code>안전</code> tab</td></tr><tr><td>원본 테마 파일(…)을 읽지 못했습니다 (could not read the original theme file)</td><td>Check that <code>themes\atom-one-dark.json</code> exists</td></tr><tr><td>이미 만들어져 있습니다 (already created)</td><td>A file with the same content exists. There is nothing new to do</td></tr><tr><td>이미 있고 … 덮어쓰지 않습니다 (it exists and will not be overwritten)</td><td>A different file with the same name exists. Do not delete it before checking its content</td></tr><tr><td>이름의 테마가 이미 목록에 있습니다 (a theme with this name is already listed)</td><td>Herdr already has a theme with that name</td></tr><tr><td>만드는 중입니다 / 진행 중입니다 (creating / in progress)</td><td>Wait until it finishes. If it keeps appearing, check work in progress and then restart Herdr</td></tr><tr><td>만들지 않았습니다: 쓰기가 거절되었습니다 (not created: write refused)</td><td>The save was refused, and reading the file again confirmed it is in its original state. Check the cause of the error</td></tr><tr><td>결과를 확인할 수 없습니다 (the result cannot be confirmed)</td><td>Do not delete that file; check its content yourself</td></tr><tr><td>파일은 만들어졌을 수 있지만 확인하지 못했습니다 (the file may have been created but could not be confirmed)</td><td>Do not retry; first check whether the file exists</td></tr><tr><td>테마 목록에 … 나타나지 않았습니다 (did not appear in the theme list)</td><td>Open the <code>테마</code> tab again after a moment</td></tr><tr><td>일부 정보를 읽지 못했습니다 (some information could not be read)</td><td>Check the cause shown. The screen shows only what was read</td></tr></tbody></table></div>
+<p>When you ask for help, send the error text and your Herdr version <strong>after hiding passwords, tokens, personal paths and any text stored in your keybindings.</strong> This project has no public support channel.</p>
+<a id="faq"></a>
+<h2>19. FAQ (frequently asked questions)</h2>
+<p><strong>Q. Does installing change my current Herdr settings?</strong></p>
+<p>Installation copies one mod folder. It does not change settings, keybindings or your current theme.</p>
+<p><strong>Q. Does just opening the screen create files?</strong></p>
+<p>No. This tool only reads when it opens. However, the Herdr app may create its own files (<code>jsconfig.json</code>, <code>.d.ts</code>) in the mod folder.</p>
+<p><strong>Q. Can I change keybindings?</strong></p>
+<p>Not yet. It is view only.</p>
+<p><strong>Q. Can I change the tab shape?</strong></p>
+<p>Not yet.</p>
+<p><strong>Q. Can I install it from a marketplace or as a plugin?</strong></p>
+<p>Not yet. You must copy the folder as in <a href="#install">How to install</a>.</p>
+<p><strong>Q. Can the tool delete a theme it created?</strong></p>
+<p>No. You must delete it yourself in File Explorer. Check the conditions in <a href="#update">How to remove it</a>.</p>
+<p><strong>Q. Do the colors change as soon as I create a theme?</strong></p>
+<p>No. It only creates the file. You must choose it yourself in Herdr settings.</p>
+<p><strong>Q. Can I use it on Mac or Linux?</strong></p>
+<p>It has not been checked. Support cannot be claimed.</p>
+<p><strong>Q. Can I use it on a phone?</strong></p>
+<p>It is not made for phones.</p>
+<p><strong>Q. Do I need the internet?</strong></p>
+<p>The mod code makes no internet connection. You need it to download or update Herdr. There is no record of testing all functions offline.</p>
+<p><strong>Q. Do I need an AI service fee or an API key?</strong></p>
+<p>This tool does not call any AI service and does not ask for an API key. Fees for AI tools you use separately in Herdr follow each service's terms.</p>
+<p><strong>Q. Can I use it together with Session Keeper and Orchestration?</strong></p>
+<p>This tool does not change those tools' keybinding lines. On 2026-11-30, 77 automated compatibility checks passed, but they need to be run again if either project changes afterwards.</p>
+<p><strong>Q. May I use it for company work or in a service I sell?</strong></p>
+<p>If you meet the conditions of the Apache License 2.0, the code and documents of this project <strong>may be used commercially.</strong> Third-party material, trademarks and AI-assisted parts are separate, and it is not guaranteed that they are free of problems. Be sure to read below.</p>
+<a id="legal"></a>
+<h2>20. Legal, copyright, license and commercial use</h2>
+<blockquote>
+<p>This section is <strong>for reference only. It is not legal advice and its legal effect is not guaranteed.</strong> You are responsible for your use. Before distributing, delivering or using it commercially, check with a professional such as a lawyer. If this document differs from the <a href="LICENSE">LICENSE</a> text, <strong>the LICENSE text prevails.</strong> This is an English version of the Korean document.</p>
+</blockquote>
+<h3>20-0. Summary in plain words</h3>
+<p><strong>In one line:</strong> the code and documents of this project are under the <strong>Apache License 2.0.</strong> If you meet its conditions, both individuals and companies may use, change, share and sell them. <strong>Other people's material and trademarks are not included in this.</strong></p>
+<div class="tw"><table><thead><tr><th>What you want to do</th><th>Under Apache 2.0</th><th>Also follow or check</th></tr></thead><tbody><tr><td>Install it and use it yourself</td><td>Allowed</td><td>Safety cautions in <a href="#install">How to install</a></td></tr><tr><td>Modify or translate it</td><td>Allowed</td><td>When you pass it on, mark the files you changed as changed</td></tr><tr><td>Copy it or fork it</td><td>Allowed</td><td>&quot;What to do when you pass it on&quot; below</td></tr><tr><td>Give it to others again (redistribute)</td><td>Allowed with conditions</td><td>&quot;What to do when you pass it on&quot; below</td></tr><tr><td>Sell it or rent it for a fee</td><td>Allowed with conditions</td><td>The conditions above, trademarks (20-4), third-party material (20-3)</td></tr><tr><td>Put it into a service or business and operate it</td><td>Allowed with conditions</td><td>Terms of the services used with it, no warranty (20-5)</td></tr><tr><td>Use it for company work</td><td>Allowed</td><td>Company rules, and who owns the work (employment or contractor agreement)</td></tr><tr><td>Deliver it to a customer</td><td>Allowed with conditions</td><td>Passing on the license notices, ownership, warranty and liability clauses in the contract</td></tr><tr><td>Use it in classes, lectures, teaching material, videos or blogs</td><td>Allowed</td><td>If you publish and share the code, the same conditions apply. Check that screens contain no personal information</td></tr></tbody></table></div>
+<p>&quot;Allowed&quot; in the table is <strong>about the code and documents of this project.</strong> Third-party rights, AI-assisted parts, trademarks and separate contracts may limit it.</p>
+<p><strong>What to do when you pass it on (summary of section 4 of LICENSE)</strong></p>
+<ul><li>Give the recipient a copy of <code>LICENSE</code>.</li><li>Put a prominent notice on files you changed, saying you changed them.</li><li>Do not remove the copyright, patent, trademark and attribution notices of the original.</li><li>If the original has a <code>NOTICE</code> file, its content must be passed on too. This project currently has no <code>NOTICE</code> file.</li><li>If you give third-party material too, give <a href="THIRD-PARTY-NOTICES.md">Third-Party Notices</a> and the copies in <code>licenses/</code> as well.</li></ul>
+<p><strong>What you must not do</strong></p>
+<ul><li>Present this project as an official Herdr product, or as endorsed by Herdr</li><li>Use the name, trade name or product names of <code>SoDam AI Studio</code> as a trademark without permission, or present your work as endorsed by it</li><li>Remove copyright notices or license copies and then pass it on</li><li>Claim that third-party material is also a work of <code>SoDam AI Studio</code></li><li>Share passwords, tokens, personal information or customer material in code, keybindings, documents or screenshots</li></ul>
+<p><strong>What you must check yourself</strong></p>
+<div class="tw"><table><thead><tr><th>What to check</th><th>What to look for</th></tr></thead><tbody><tr><td>Herdr</td><td>The <code>LICENSE</code>, <code>THIRD-PARTY-NOTICES</code> and privacy notice of the version you use. Herdr's license is separate from this project's license</td></tr><tr><td>AI tools and models used together in Herdr (for example Claude Code, Codex)</td><td>Pricing plan, usage limits, commercial use terms, and how your input is processed or used for training</td></tr><tr><td>Other external services, APIs and SDKs</td><td>This tool's code calls no external API. If one is added later, check its terms and fees</td></tr><tr><td>Fonts, icons, images, video and audio</td><td>This repository has no such files. If you add them or use them in promotion, check each license. For fonts and icons that Herdr provides, check Herdr's notices</td></tr><tr><td>Color material and trademarks</td><td>20-3, 20-4</td></tr><tr><td>Code and documents made with AI help</td><td>20-2</td></tr></tbody></table></div>
+<h3>20-1. License of this project</h3>
+<ul><li>Official name: <strong>Apache License, Version 2.0</strong> (checked on 2026-11-30, official address <code>https://www.apache.org/licenses/LICENSE-2.0</code>)</li><li>Copyright notice: <strong>Copyright 2026 SoDam AI Studio</strong></li><li>Full text: <a href="LICENSE">LICENSE</a></li><li>Applies to: the parts of the code and documents of this repository <strong>in which copyright is recognized.</strong> The <strong>third-party material</strong> in 20-3 below follows <strong>its own terms.</strong></li><li>The files in the <code>licenses/</code> folder are copies of <strong>third-party</strong> licenses.</li><li>Apache 2.0 includes a patent license (section 3), which ends if you file a lawsuit claiming that this work infringes a patent. See the original text for the exact conditions.</li></ul>
+<h3>20-2. AI assistance and copyright</h3>
+<p>The code, tests and documents of this project were written with help from AI tools. How far results made with AI help are protected by copyright <strong>can differ by country and situation.</strong> For parts that are not protected, the effect of license conditions may also differ.</p>
+<p><strong>Before final use (distributing, selling, delivering or operating a service), you must check the following yourself.</strong></p>
+<ul><li>Whether <strong>copyright</strong> is recognized in that part, and who holds it</li><li>The <strong>source</strong> of code, text, colors and so on</li><li>Whether <strong>commercial use</strong> is allowed (including the terms of the AI service used)</li><li>Whether there is a chance of infringing another person's work because it is <strong>similar</strong> to it</li></ul>
+<p>It is <strong>not guaranteed</strong> that the parts made by AI are free of these problems. There is no record of checking them with a code similarity tool. The theme files this tool creates from its screen are made by fixed calculation without calling AI.</p>
+<h3>20-3. Third-party software and material</h3>
+<div class="tw"><table><thead><tr><th>Item</th><th>Included in this repository</th><th>License information confirmed</th></tr></thead><tbody><tr><td>Herdr desktop app, herdr-core</td><td>No</td><td>Apache License 2.0 (Herdr official site, <code>LICENSE</code> in the installation folder). Other components inside Herdr follow <code>THIRD-PARTY-NOTICES</code> in the installation folder</td></tr><tr><td><code>gpui-kit</code>, <code>gpui-base</code>, <code>herdr</code> modules</td><td>No (provided by Herdr at run time)</td><td>Herdr's <code>THIRD-PARTY-NOTICES</code> lists gpui-kit components and Apache license files</td></tr><tr><td><code>tests/fixtures/atom-one-dark.json</code></td><td><strong>Yes</strong></td><td><strong>Identical except for line endings</strong> to <code>defaults/themes/atom-one-dark.json</code> in the public Herdr repository (<code>herdrdev/herdr-app</code>, Apache 2.0), checked on 2026-11-30</td></tr><tr><td>Node.js</td><td>No (installed separately for development)</td><td>Follows the Node.js license</td></tr></tbody></table></div>
+<p><strong>Caution about the <code>atom-one-dark</code> color material</strong></p>
+<ul><li>The <strong>One Dark</strong> theme (<code>one-dark-syntax</code>) of the Atom editor, which the name is based on, is under the MIT License, with the copyright line <code>Copyright (c) 2016 GitHub Inc.</code> The original text is included below.</li><li><strong>Whether the color values in this repository were derived from that original, and how, has not been confirmed.</strong> Within what was checked in the Herdr repository, no separate attribution for this theme was found.</li><li>Among the 6 accent colors, the values for blue, purple, green and teal also appear in this theme file. They are in the code too (<code>accent-theme.js</code>).</li><li>Copies of the license texts are in <a href="licenses/Apache-2.0.txt">Apache 2.0</a> and <a href="licenses/MIT-one-dark-syntax.txt">One Dark MIT</a>, and the record is in <a href="THIRD-PARTY-NOTICES.md">Third-Party Notices</a>.</li><li>The copies and notices have been added, but <strong>it has not been judged that all distribution conditions are met.</strong> No guarantee is given about the rights in this material.</li><li>The <code>sc-*.json</code> and copy themes this tool creates on your PC are based on the <code>atom-one-dark.json</code> on your PC. The same caution applies if you give those files to others.</li></ul>
+<details>
+<summary>Original One Dark (one-dark-syntax) MIT License text</summary>
+<pre><code>Copyright (c) 2016 GitHub Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+&quot;Software&quot;), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</code></pre>
+</details>
+<h3>20-4. Trademarks and affiliation</h3>
+<p>Names such as Herdr, Atom, GitHub, Windows, PowerShell, Node.js, Claude and Codex belong to their respective rights holders. They are used in this document only for explanation. This project is <strong>not an official product</strong> of Herdr or of those companies, and claims no affiliation, sponsorship or endorsement. Section 6 of the Apache License 2.0 <strong>grants no right to use trademarks.</strong> Within what was checked (the official Herdr site and part of the app repository), no separate Herdr trademark guideline was found. That does not prove none exists. The names of the repository and project contain <code>Herdr</code>. Whether this name may be used as a product name or in promotion has not been confirmed.</p>
+<h3>20-5. No warranty and limitation of liability</h3>
+<p>Under sections 7 and 8 of LICENSE, this work is provided <strong>AS IS,</strong> without warranty, and liability is limited. The following is a plain-language explanation, and the original text prevails. There is no warranty of fitness for a particular purpose, freedom from errors, preservation of data or continued operation. This does not apply to liability that cannot be limited or excluded under applicable law. Back up important settings files yourself before use.</p>
+<h3>20-6. Professional review status and remaining checks</h3>
+<div class="tw"><table><thead><tr><th>Item</th><th>Status (2026-11-30)</th></tr></thead><tbody><tr><td>Source and distribution conditions of the <code>atom-one-dark</code> color material</td><td><strong>No professional review</strong></td></tr><tr><td>Using <code>Herdr</code> in the name</td><td><strong>No confirmation from the rights holder and no professional review</strong></td></tr><tr><td>Copyright, source and similarity of AI-assisted parts</td><td><strong>No professional review and no similarity check</strong></td></tr></tbody></table></div>
+<p><strong>Must Have: before selling, delivering or operating a service</strong></p>
+<ul><li class="task">☐ Check the three items in the table above</li><li class="task">☐ Check that the package you pass on includes <code>LICENSE</code>, the third-party notices and the copies in <code>licenses/</code></li><li class="task">☐ If there is a contract, set ownership, warranty and liability scope in writing</li></ul>
+<p><strong>Should Have</strong></p>
+<ul><li class="task">☐ Check theme apply and restore in real Herdr</li><li class="task">☐ Marketplace and plugin packaging, with install, remove and reinstall tests</li></ul>
+<p><strong>Could Have</strong></p>
+<ul><li class="task">☐ Add copyright and license headers to source files</li><li class="task">☐ Publish a contact point for questions and infringement reports</li></ul>
+<h3>20-7. Public GitHub repository and forks</h3>
+<p>Under section D.5 of the GitHub Terms of Service (effective 2026-04-27), if a repository is <strong>public,</strong> other GitHub users get the right to <strong>view, display, perform and reproduce by forking</strong> its content through the features of the GitHub service. Apache 2.0 permits wider use, with conditions.</p>
+<ul><li>Section D.3 says these licenses end when you remove your content, <strong>unless other users have already forked it.</strong></li><li>The text of the Apache License 2.0 makes its copyright license <strong>irrevocable.</strong> Assume that the rights of people who already received it do not disappear if the repository is deleted later.</li><li>The terms can change, so check the latest <a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service">GitHub Terms of Service</a>.</li></ul>
+<p><a href="#toc">Back to table of contents</a></p>
+</main>
+</body>
+</html>
