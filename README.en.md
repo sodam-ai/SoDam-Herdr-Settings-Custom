@@ -148,7 +148,7 @@ If you see `herdr-app` followed by a version number, you are ready.
 
 ### 5-2. Herdr Customizer
 
-The official repository address is `https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom`. **If the repository has no files, it has not been uploaded yet.** Do not install a folder obtained from another address.
+The official repository address is `https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom`. The release list is at `https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom/releases`. The first release, **v0.1.0, is a pre-release.** Do not install a folder obtained from another address.
 
 **The easiest way (ZIP)**
 
@@ -397,7 +397,7 @@ No lint, type check or build step is set up in this project.
 - It is not published as an npm package (`private` is `true` in `package.json`).
 - There is no server or website deployment. There is also no command line (CLI) deployment tool for this tool.
 - The way to distribute it is to get the folder from the GitHub repository and [install](#install) it. There is no marketplace or plugin package yet.
-- No Release has been made at present.
+- The release is **v0.1.0** (2026-11-30, pre-release). There is no separate installation file; use the source archives that GitHub creates automatically.
 
 <a id="update"></a>
 ## 12. How to update and remove it
@@ -434,11 +434,12 @@ When the Herdr app itself is updated, you must **run the write check again** on 
 <a id="changes"></a>
 ## 13. Change summary
 
-This project has no version number or release yet. Below is a summary by date. Click a title to expand it.
+The first release is **v0.1.0** (2026-11-30, pre-release). The mod files contain no version number; versions are told apart by the release name. Below is a summary by date. Click a title to expand it.
 
 <details>
-<summary>2026-11-30 · Fixes merged, checks, license chosen</summary>
+<summary>2026-11-30 · v0.1.0 pre-release: fixes merged, checks, license chosen</summary>
 
+- Made the first release, **v0.1.0,** as a pre-release.
 - Chose the **Apache License 2.0** (Copyright 2026 SoDam AI Studio) and added the `LICENSE` file.
 - Fixed: the tool could say "the file is unchanged" even when saving a new file failed partway.
 - Fixed: special names such as `constructor` and `__proto__` were handled wrongly in the settings check, the settings screen, keybinding tags and the change preview.
