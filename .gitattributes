@@ -1,0 +1,4 @@
+# 어떤 PC 에서도 git 이 줄바꿈을 바꾸지 않게 한다(저장한 그대로 = 꺼낸 그대로). 이 PC 의 core.autocrlf=true 때문에 필요.
+* -text
+# 시험용 keys.json 은 줄바꿈(CRLF)까지 한 바이트도 바뀌면 안 되므로 git 이 변환하지 않게 한다.
+tests/fixtures/** -text
