@@ -74,7 +74,7 @@ li{margin:.25em 0}li.task{list-style:none;margin-left:-1.2em}
 <pre><code>herdr-app --version</code></pre>
 <p>If you see <code>herdr-app</code> followed by a version number, you are ready.</p>
 <h3>5-2. Herdr Customizer</h3>
-<p>The official repository address is <code>https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom</code>. <strong>If the repository has no files, it has not been uploaded yet.</strong> Do not install a folder obtained from another address.</p>
+<p>The official repository address is <code>https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom</code>. The release list is at <code>https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom/releases</code>. The first release, <strong>v0.1.0, is a pre-release.</strong> Do not install a folder obtained from another address.</p>
 <p><strong>The easiest way (ZIP)</strong></p>
 <ol><li>Open the address above in a browser.</li><li>Press the green <code>Code</code> button and choose <code>Download ZIP</code>.</li><li>Right-click the downloaded ZIP file and choose to extract it.</li><li>In the extracted folder, the place where <code>README.md</code> and the <code>herdr-mod</code> folder appear together is the <strong>project folder.</strong></li></ol>
 <p><strong>With Git</strong></p>
@@ -172,7 +172,7 @@ else {
 <p><strong>A user who installs and uses the tool has no environment variable to set.</strong> There is also no API key or <code>.env</code> file.</p>
 <div class="tw"><table><thead><tr><th>Name</th><th>Who uses it</th><th>Description</th></tr></thead><tbody><tr><td><code>HERDR_APP_HOME</code></td><td>Herdr</td><td>Herdr's variable that changes the Herdr home folder. Used briefly in the <a href="#install">6-1</a> check. If it is already set, the installation steps stop</td></tr><tr><td><code>CUSTOMIZER_SIBLINGS</code></td><td>Developer tests</td><td>The parent folder where <code>npm run test:compat</code> looks for the Session Keeper and Orchestration folders. If unset, the parent of the project folder is used</td></tr></tbody></table></div>
 <h3>Build and deployment</h3>
-<ul><li><strong>There is no build.</strong> The <code>.js</code> files and <code>mod.json</code> are used as they are.</li><li>It is not published as an npm package (<code>private</code> is <code>true</code> in <code>package.json</code>).</li><li>There is no server or website deployment. There is also no command line (CLI) deployment tool for this tool.</li><li>The way to distribute it is to get the folder from the GitHub repository and <a href="#install">install</a> it. There is no marketplace or plugin package yet.</li><li>No Release has been made at present.</li></ul>
+<ul><li><strong>There is no build.</strong> The <code>.js</code> files and <code>mod.json</code> are used as they are.</li><li>It is not published as an npm package (<code>private</code> is <code>true</code> in <code>package.json</code>).</li><li>There is no server or website deployment. There is also no command line (CLI) deployment tool for this tool.</li><li>The way to distribute it is to get the folder from the GitHub repository and <a href="#install">install</a> it. There is no marketplace or plugin package yet.</li><li>The release is <strong>v0.1.0</strong> (2026-11-30, pre-release). There is no separate installation file; use the source archives that GitHub creates automatically.</li></ul>
 <a id="update"></a>
 <h2>12. How to update and remove it</h2>
 <p><strong>There is no automatic update and no update notice.</strong> This project also has no update program for beginners.</p>
@@ -187,10 +187,10 @@ else {
 <p>When the Herdr app itself is updated, you must <strong>run the write check again</strong> on the <code>안전</code> tab.</p>
 <a id="changes"></a>
 <h2>13. Change summary</h2>
-<p>This project has no version number or release yet. Below is a summary by date. Click a title to expand it.</p>
+<p>The first release is <strong>v0.1.0</strong> (2026-11-30, pre-release). The mod files contain no version number; versions are told apart by the release name. Below is a summary by date. Click a title to expand it.</p>
 <details>
-<summary>2026-11-30 · Fixes merged, checks, license chosen</summary>
-<ul><li>Chose the <strong>Apache License 2.0</strong> (Copyright 2026 SoDam AI Studio) and added the <code>LICENSE</code> file.</li><li>Fixed: the tool could say &quot;the file is unchanged&quot; even when saving a new file failed partway.</li><li>Fixed: special names such as <code>constructor</code> and <code>__proto__</code> were handled wrongly in the settings check, the settings screen, keybinding tags and the change preview.</li><li>Fixed: the settings import check could be passed by writing the emergency recovery key in a different order or with an alias.</li><li>Added the user guide (Korean and English), third-party notices and copies of third-party licenses.</li><li>Ran the full tests and an in-house security review, and added rules that exclude private key and certificate files.</li></ul>
+<summary>2026-11-30 · v0.1.0 pre-release: fixes merged, checks, license chosen</summary>
+<ul><li>Made the first release, <strong>v0.1.0,</strong> as a pre-release.</li><li>Chose the <strong>Apache License 2.0</strong> (Copyright 2026 SoDam AI Studio) and added the <code>LICENSE</code> file.</li><li>Fixed: the tool could say &quot;the file is unchanged&quot; even when saving a new file failed partway.</li><li>Fixed: special names such as <code>constructor</code> and <code>__proto__</code> were handled wrongly in the settings check, the settings screen, keybinding tags and the change preview.</li><li>Fixed: the settings import check could be passed by writing the emergency recovery key in a different order or with an alias.</li><li>Added the user guide (Korean and English), third-party notices and copies of third-party licenses.</li><li>Ran the full tests and an in-house security review, and added rules that exclude private key and certificate files.</li></ul>
 </details>
 <details>
 <summary>2026-11-28 to 11-29 · Screen cleanup and installation</summary>

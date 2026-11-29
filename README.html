@@ -74,7 +74,7 @@ li{margin:.25em 0}li.task{list-style:none;margin-left:-1.2em}
 <pre><code>herdr-app --version</code></pre>
 <p><code>herdr-app</code>과 버전 번호가 나오면 준비된 것입니다.</p>
 <h3>5-2. 허더 커스터마이저</h3>
-<p>공식 저장소 주소는 <code>https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom</code> 입니다. <strong>저장소에 파일이 없으면 아직 올리기 전입니다.</strong> 다른 주소에서 받은 폴더는 설치하지 마세요.</p>
+<p>공식 저장소 주소는 <code>https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom</code> 입니다. 릴리스 목록은 <code>https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom/releases</code> 에 있습니다. 첫 릴리스 <strong>v0.1.0은 사전 공개(Pre-release)</strong> 입니다. 다른 주소에서 받은 폴더는 설치하지 마세요.</p>
 <p><strong>가장 쉬운 방법(ZIP)</strong></p>
 <ol><li>브라우저에서 위 주소를 엽니다.</li><li>초록색 <code>Code</code> 단추를 누르고 <code>Download ZIP</code>을 고릅니다.</li><li>받은 ZIP 파일을 마우스 오른쪽 단추로 눌러 <code>압축 풀기</code>를 합니다.</li><li>압축을 푼 폴더에서 <code>README.md</code>와 <code>herdr-mod</code> 폴더가 함께 보이는 곳이 <strong>프로젝트 폴더</strong>입니다.</li></ol>
 <p><strong>Git을 쓰는 방법</strong></p>
@@ -172,7 +172,7 @@ else {
 <p><strong>설치해서 쓰는 사용자가 설정할 환경 변수는 없습니다.</strong> API 키나 <code>.env</code> 파일도 없습니다.</p>
 <div class="tw"><table><thead><tr><th>이름</th><th>누가 쓰나</th><th>설명</th></tr></thead><tbody><tr><td><code>HERDR_APP_HOME</code></td><td>허더</td><td>허더 설정 폴더를 바꾸는 허더의 변수. <a href="#install">6-1</a> 검사에서 잠깐 씁니다. 이미 설정돼 있으면 설치 절차는 멈춥니다</td></tr><tr><td><code>CUSTOMIZER_SIBLINGS</code></td><td>개발자 시험</td><td><code>npm run test:compat</code>가 세션키퍼·오케스트레이션 폴더를 찾는 상위 폴더. 없으면 프로젝트 폴더의 상위 폴더를 씁니다</td></tr></tbody></table></div>
 <h3>빌드와 배포</h3>
-<ul><li><strong>빌드가 없습니다.</strong> <code>.js</code> 파일과 <code>mod.json</code>을 그대로 씁니다.</li><li>npm 패키지로 배포하지 않습니다(<code>package.json</code>의 <code>private</code>가 <code>true</code>).</li><li>서버나 웹사이트 배포가 없습니다. 이 도구를 위한 명령줄(CLI) 배포 도구도 없습니다.</li><li>배포 방식은 GitHub 저장소에서 폴더를 받아 <a href="#install">설치</a>하는 것입니다. 마켓·플러그인 포장은 아직 없습니다.</li><li>현재 릴리스(Release)는 만들지 않았습니다.</li></ul>
+<ul><li><strong>빌드가 없습니다.</strong> <code>.js</code> 파일과 <code>mod.json</code>을 그대로 씁니다.</li><li>npm 패키지로 배포하지 않습니다(<code>package.json</code>의 <code>private</code>가 <code>true</code>).</li><li>서버나 웹사이트 배포가 없습니다. 이 도구를 위한 명령줄(CLI) 배포 도구도 없습니다.</li><li>배포 방식은 GitHub 저장소에서 폴더를 받아 <a href="#install">설치</a>하는 것입니다. 마켓·플러그인 포장은 아직 없습니다.</li><li>릴리스는 <strong>v0.1.0</strong>(2026-11-30, 사전 공개)입니다. 별도의 설치 파일은 없고, GitHub가 자동으로 만드는 소스 압축 파일을 씁니다.</li></ul>
 <a id="update"></a>
 <h2>12. 업데이트 방법과 삭제 방법</h2>
 <p><strong>자동 업데이트와 업데이트 알림은 없습니다.</strong> 이 프로젝트에는 초보자용 업데이트 프로그램도 없습니다.</p>
@@ -187,10 +187,10 @@ else {
 <p>허더 앱 자체가 업데이트되면 <code>안전</code> 탭에서 <strong>쓰기 점검을 다시</strong> 해야 합니다.</p>
 <a id="changes"></a>
 <h2>13. 업데이트 내용 요약</h2>
-<p>이 프로젝트에는 아직 버전 번호와 릴리스가 없습니다. 아래는 날짜별 요약입니다. 제목을 누르면 펼쳐집니다.</p>
+<p>첫 릴리스는 <strong>v0.1.0</strong>(2026-11-30, 사전 공개)입니다. 모드 파일에는 버전 번호가 들어 있지 않으며, 버전은 릴리스 이름으로 구분합니다. 아래는 날짜별 요약입니다. 제목을 누르면 펼쳐집니다.</p>
 <details>
-<summary>2026-11-30 · 수정 반영, 점검, 라이선스 지정</summary>
-<ul><li>라이선스를 <strong>Apache License 2.0</strong>(Copyright 2026 SoDam AI Studio)으로 정하고 <code>LICENSE</code> 파일을 추가했습니다.</li><li>새 파일 저장이 중간에 실패해도 &quot;파일은 그대로&quot;라고 알릴 수 있던 문제를 고쳤습니다.</li><li><code>constructor</code>, <code>__proto__</code> 같은 특별한 이름이 설정 검사·설정 화면·단축키 꼬리표·변경 미리보기에서 잘못 처리되던 문제를 고쳤습니다.</li><li>비상 복구 키를 순서나 별칭만 바꿔 적으면 설정 불러오기 검사를 통과하던 문제를 고쳤습니다.</li><li>사용 설명서(한국어·영어), 제3자 자료 고지, 제3자 라이선스 사본을 추가했습니다.</li><li>전체 시험과 보안 관점 자체 점검을 하고, 개인 키·인증서 파일 제외 규칙을 추가했습니다.</li></ul>
+<summary>2026-11-30 · v0.1.0 사전 공개: 수정 반영, 점검, 라이선스 지정</summary>
+<ul><li>첫 릴리스 <strong>v0.1.0</strong>을 사전 공개로 만들었습니다.</li><li>라이선스를 <strong>Apache License 2.0</strong>(Copyright 2026 SoDam AI Studio)으로 정하고 <code>LICENSE</code> 파일을 추가했습니다.</li><li>새 파일 저장이 중간에 실패해도 &quot;파일은 그대로&quot;라고 알릴 수 있던 문제를 고쳤습니다.</li><li><code>constructor</code>, <code>__proto__</code> 같은 특별한 이름이 설정 검사·설정 화면·단축키 꼬리표·변경 미리보기에서 잘못 처리되던 문제를 고쳤습니다.</li><li>비상 복구 키를 순서나 별칭만 바꿔 적으면 설정 불러오기 검사를 통과하던 문제를 고쳤습니다.</li><li>사용 설명서(한국어·영어), 제3자 자료 고지, 제3자 라이선스 사본을 추가했습니다.</li><li>전체 시험과 보안 관점 자체 점검을 하고, 개인 키·인증서 파일 제외 규칙을 추가했습니다.</li></ul>
 </details>
 <details>
 <summary>2026-11-28 ~ 11-29 · 화면 정리와 설치</summary>
