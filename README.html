@@ -75,7 +75,7 @@ li{margin:.25em 0}li.task{list-style:none;margin-left:-1.2em}
 <pre><code>herdr-app --version</code></pre>
 <p><code>herdr-app</code>과 버전 번호가 나오면 준비된 것입니다.</p>
 <h3>5-2. 허더 커스터마이저</h3>
-<p>공식 저장소 주소는 <code>https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom</code> 입니다. 릴리스 목록은 <code>https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom/releases</code> 에 있습니다. 첫 릴리스 <strong>v0.1.0은 사전 공개(Pre-release)</strong> 입니다. 다른 주소에서 받은 폴더는 설치하지 마세요.</p>
+<p>공식 저장소 주소는 <code>https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom</code> 입니다. 릴리스 목록은 <code>https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom/releases</code> 에 있습니다. 릴리스는 모두 <strong>사전 공개(Pre-release)</strong> 이고, 최신은 <strong>v0.1.1</strong>(2026-12-08), 첫 릴리스는 v0.1.0(2026-11-30)입니다. 다른 주소에서 받은 폴더는 설치하지 마세요.</p>
 <p><strong>가장 쉬운 방법(ZIP)</strong></p>
 <ol><li>브라우저에서 위 주소를 엽니다.</li><li>초록색 <code>Code</code> 단추를 누르고 <code>Download ZIP</code>을 고릅니다.</li><li>받은 ZIP 파일을 마우스 오른쪽 단추로 눌러 <code>압축 풀기</code>를 합니다.</li><li>압축을 푼 폴더에서 <code>README.md</code>와 <code>herdr</code> 폴더가 함께 보이는 곳이 <strong>프로젝트 폴더</strong>입니다.</li></ol>
 <p><strong>Git을 쓰는 방법</strong></p>
@@ -174,7 +174,7 @@ else {
 <p><strong>설치해서 쓰는 사용자가 설정할 환경 변수는 없습니다.</strong> API 키나 <code>.env</code> 파일도 없습니다.</p>
 <div class="tw"><table><thead><tr><th>이름</th><th>누가 쓰나</th><th>설명</th></tr></thead><tbody><tr><td><code>HERDR_APP_HOME</code></td><td>허더</td><td>허더 설정 폴더를 바꾸는 허더의 변수. <a href="#install">6-1</a> 검사에서 잠깐 씁니다. 이미 설정돼 있으면 설치 절차는 멈춥니다</td></tr><tr><td><code>CUSTOMIZER_SIBLINGS</code></td><td>개발자 시험</td><td><code>npm run test:compat</code>가 세션키퍼·오케스트레이션 폴더를 찾는 상위 폴더. 없으면 프로젝트 폴더의 상위 폴더를 씁니다</td></tr></tbody></table></div>
 <h3>빌드와 배포</h3>
-<ul><li><strong>빌드가 없습니다.</strong> <code>.js</code> 파일과 <code>mod.json</code>을 그대로 씁니다.</li><li>npm 패키지로 배포하지 않습니다(<code>package.json</code>의 <code>private</code>가 <code>true</code>).</li><li>서버나 웹사이트 배포가 없습니다. 이 도구를 위한 명령줄(CLI) 배포 도구도 없습니다.</li><li>배포 방식은 GitHub 저장소에서 폴더를 받아 <a href="#install">설치</a>하는 것입니다. 마켓·플러그인 포장은 아직 없습니다.</li><li>릴리스는 <strong>v0.1.0</strong>(2026-11-30, 사전 공개)입니다. 별도의 설치 파일은 없고, GitHub가 자동으로 만드는 소스 압축 파일을 씁니다.</li></ul>
+<ul><li><strong>빌드가 없습니다.</strong> <code>.js</code> 파일과 <code>mod.json</code>을 그대로 씁니다.</li><li>npm 패키지로 배포하지 않습니다(<code>package.json</code>의 <code>private</code>가 <code>true</code>).</li><li>서버나 웹사이트 배포가 없습니다. 이 도구를 위한 명령줄(CLI) 배포 도구도 없습니다.</li><li>배포 방식은 GitHub 저장소에서 폴더를 받아 <a href="#install">설치</a>하는 것입니다. 마켓·플러그인 포장은 아직 없습니다.</li><li>최신 릴리스는 <strong>v0.1.1</strong>(2026-12-08, 사전 공개)이고, 첫 릴리스는 v0.1.0(2026-11-30)입니다. 별도의 설치 파일은 없고, GitHub가 자동으로 만드는 소스 압축 파일을 씁니다.</li></ul>
 <a id="update"></a>
 <h2>12. 업데이트 방법과 삭제 방법</h2>
 <p><strong>자동 업데이트와 업데이트 알림은 없습니다.</strong> 이 프로젝트에는 초보자용 업데이트 프로그램도 없습니다.</p>
@@ -189,10 +189,10 @@ else {
 <p>허더 앱 자체가 업데이트되면 <code>안전</code> 탭에서 <strong>쓰기 점검을 다시</strong> 해야 합니다.</p>
 <a id="changes"></a>
 <h2>13. 업데이트 내용 요약</h2>
-<p>첫 릴리스는 <strong>v0.1.0</strong>(2026-11-30, 사전 공개)입니다. 모드 파일에는 버전 번호가 들어 있지 않으며, 버전은 릴리스 이름으로 구분합니다. 아래는 날짜별 요약입니다. 제목을 누르면 펼쳐집니다.</p>
+<p>첫 릴리스는 <strong>v0.1.0</strong>(2026-11-30), 최신 릴리스는 <strong>v0.1.1</strong>(2026-12-08)이며 둘 다 사전 공개입니다. v0.1.1은 폴더 위치·문서·시험을 갱신한 판이고 모드 코드는 v0.1.0과 내용이 같습니다. 모드 파일에는 버전 번호가 들어 있지 않으며, 버전은 릴리스 이름으로 구분합니다. 아래는 날짜별 요약입니다. 제목을 누르면 펼쳐집니다.</p>
 <details>
-<summary>2026-12-06 ~ 12-08 · 폴더 구조 정리, 화면 확인, 문서·점검 보강 (v0.1.0 이후, 2026-12-08 기준 새 릴리스 없음)</summary>
-<ul><li>모드 폴더를 허더 갤러리 구조(<code>herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/</code>)로 옮겼습니다(12-06). 예전 <code>herdr-mod</code> 폴더는 더 쓰지 않습니다.</li><li>허더 갤러리용 설명서(<code>RECIPE.md</code>, <code>RECIPE.en.md</code>)와 화면 그림(<code>preview.png</code>)을 추가하고, 폴더 구조가 어긋나지 않는지 보는 자동 시험을 더했습니다.</li><li><code>Esc</code>로 닫을 때의 보호 시험을 추가했습니다. 화면 포커스 코드는 바꾸지 않기로 했습니다(12-06).</li><li>12-06 개발 PC의 허더 0.1.20에서 다섯 탭 보기와 <code>Esc</code> 닫기를 눈으로 확인했습니다.</li><li>12-07 분홍 강조색 테마 만들기, 명령으로 적용·되돌리기, 여는 단축키와 같은 키로 닫기를 확인했습니다(<a href="#status">3번</a> 참고).</li><li>12-08 배포 전 자체 점검을 했습니다(<a href="#security">17번</a> 참고). 이 점검 중에 모드 코드는 바꾸지 않았습니다.</li><li>README에 비용·컴퓨터 사양 안내와 화면 그림을 더하고, <code>LICENSE</code>가 공식 원문과 같은지 다시 비교해 <a href="#legal">20-1</a>에 적었습니다.</li></ul>
+<summary>2026-12-06 ~ 12-08 · v0.1.1 사전 공개: 폴더 구조 정리, 화면 확인, 문서·점검 보강</summary>
+<ul><li>모드 폴더를 허더 갤러리 구조(<code>herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/</code>)로 옮겼습니다(12-06). 예전 <code>herdr-mod</code> 폴더는 더 쓰지 않습니다.</li><li>허더 갤러리용 설명서(<code>RECIPE.md</code>, <code>RECIPE.en.md</code>)와 화면 그림(<code>preview.png</code>)을 추가하고, 폴더 구조가 어긋나지 않는지 보는 자동 시험을 더했습니다.</li><li><code>Esc</code>로 닫을 때의 보호 시험을 추가했습니다. 화면 포커스 코드는 바꾸지 않기로 했습니다(12-06).</li><li>12-06 개발 PC의 허더 0.1.20에서 다섯 탭 보기와 <code>Esc</code> 닫기를 눈으로 확인했습니다.</li><li>12-07 분홍 강조색 테마 만들기, 명령으로 적용·되돌리기, 여는 단축키와 같은 키로 닫기를 확인했습니다(<a href="#status">3번</a> 참고).</li><li>12-08 배포 전 자체 점검을 했습니다(<a href="#security">17번</a> 참고). 이 점검 중에 모드 코드는 바꾸지 않았습니다.</li><li>README에 비용·컴퓨터 사양 안내와 화면 그림을 더하고, <code>LICENSE</code>가 공식 원문과 같은지 다시 비교해 <a href="#legal">20-1</a>에 적었습니다.</li><li>12-08 사전 공개 릴리스 <strong>v0.1.1</strong>을 만들었습니다. 이름을 바꾼 모드 파일 19개는 v0.1.0과 내용이 같고(git 비교, 100% 일치), 폴더 위치·설명서·시험·README가 바뀐 판입니다.</li></ul>
 </details>
 <details>
 <summary>2026-11-30 · v0.1.0 사전 공개: 수정 반영, 점검, 라이선스 지정</summary>
