@@ -155,7 +155,7 @@ If you see `herdr-app` followed by a version number, you are ready.
 
 ### 5-2. Herdr Customizer
 
-The official repository address is `https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom`. The release list is at `https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom/releases`. The first release, **v0.1.0, is a pre-release.** Do not install a folder obtained from another address.
+The official repository address is `https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom`. The release list is at `https://github.com/sodam-ai/SoDam-Herdr-Settings-Custom/releases`. All releases are **pre-releases.** The latest is **v0.1.1** (2026-12-08); the first was v0.1.0 (2026-11-30). Do not install a folder obtained from another address.
 
 **The easiest way (ZIP)**
 
@@ -408,7 +408,7 @@ No lint, type check or build step is set up in this project.
 - It is not published as an npm package (`private` is `true` in `package.json`).
 - There is no server or website deployment. There is also no command line (CLI) deployment tool for this tool.
 - The way to distribute it is to get the folder from the GitHub repository and [install](#install) it. There is no marketplace or plugin package yet.
-- The release is **v0.1.0** (2026-11-30, pre-release). There is no separate installation file; use the source archives that GitHub creates automatically.
+- The latest release is **v0.1.1** (2026-12-08, pre-release); the first was v0.1.0 (2026-11-30). There is no separate installation file; use the source archives that GitHub creates automatically.
 
 <a id="update"></a>
 ## 12. How to update and remove it
@@ -445,10 +445,10 @@ When the Herdr app itself is updated, you must **run the write check again** on 
 <a id="changes"></a>
 ## 13. Change summary
 
-The first release is **v0.1.0** (2026-11-30, pre-release). The mod files contain no version number; versions are told apart by the release name. Below is a summary by date. Click a title to expand it.
+The first release is **v0.1.0** (2026-11-30) and the latest is **v0.1.1** (2026-12-08); both are pre-releases. v0.1.1 updates the folder location, documents and tests; the mod code is identical to v0.1.0. The mod files contain no version number; versions are told apart by the release name. Below is a summary by date. Click a title to expand it.
 
 <details>
-<summary>2026-12-06 ~ 12-08 · folder layout change, screen checks, documents and checks (after v0.1.0; no new release as of 2026-12-08)</summary>
+<summary>2026-12-06 ~ 12-08 · v0.1.1 pre-release: folder layout change, screen checks, documents and checks</summary>
 
 - Moved the mod folder to the Herdr gallery layout (`herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/`) (12-06). The old `herdr-mod` folder is no longer used.
 - Added the Herdr gallery brief (`RECIPE.md`, `RECIPE.en.md`) and a screen picture (`preview.png`), and added an automated test that guards the folder layout.
@@ -457,6 +457,7 @@ The first release is **v0.1.0** (2026-11-30, pre-release). The mod files contain
 - On 12-07, confirmed creating the pink accent theme, applying and reverting it with a command, and closing with the same key that opens the tool (see [section 3](#status)).
 - On 12-08, ran an in-house pre-release check (see [section 17](#security)). The mod code was not changed during this check.
 - Added cost and computer-spec notes and a screen picture to the README, and compared `LICENSE` with the official text again, recording it in [20-1](#legal).
+- Made the pre-release **v0.1.1** on 12-08. The 19 renamed mod files are identical to v0.1.0 (git comparison, 100% match); the folder location, guides, tests and README changed.
 
 </details>
 
