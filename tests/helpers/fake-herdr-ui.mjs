@@ -34,6 +34,8 @@ fake.el = () => {
         else if (prop === 'id') target.id = args[0];
         else if (prop === 'w') target.width = args[0];
         else if (prop === 'on_click') target.click = args[0];
+        else if (prop === 'on_key_down') target.keydown = args[0];
+        else if (prop === 'track_focus') target.tracked = args[0];
         else if (prop === 'hover') args[0](fake.el());
         else if (prop === 'when' && args[0]) args[1](proxy);
         return proxy;
@@ -53,9 +55,9 @@ function walk(item, out = []) {
 
 // files: 가짜 설정 폴더에 추가할 파일. read: 읽기를 바꾸고 싶을 때(fs 를 받아 읽기 함수를 돌려줌). checking: 허더 검사 중 흉내.
 // shared: 다른 화면이 쓰는 가짜 설정 폴더를 넘기면 "같은 모드를 두 곳에 연 상태"가 된다(모듈은 공유, 화면 상태는 각각).
-export async function openMod({ files = {}, read = null, checking = false, version = '0.1.18', settle = true, shared = null, hideThemes = () => false, settingsValue = null } = {}) {
+export async function openMod({ files = {}, read = null, checking = false, version = '0.1.18', settle = true, shared = null, hideThemes = () => false, settingsValue = null, handle = null } = {}) {
   const fs = shared || makeFs({ 'keys.json': KEYS, 'themes/atom-one-dark.json': ATOM, ...files });
-  const log = { reads: 0, tasks: [], errors: [] };
+  const log = { reads: 0, tasks: [], errors: [], closed: [] };
   const state = { checking };
   const readFile = read ? read(fs) : (path) => fs.io.read(path);
   fake.api = {
@@ -69,17 +71,17 @@ export async function openMod({ files = {}, read = null, checking = false, versi
     writeTextFile: (path, text, expected) => fs.io.write(path, text, expected),
     updates: () => ({ app: { version } }),
     props: () => ({ overlay: 'overlay-1' }),
-    closeOverlay: () => null,
+    closeOverlay: (...a) => { log.closed.push(a); return null; },
     checking: () => state.checking,
   };
   const cx = {
     notify() {},
-    focus_handle: () => ({}),
+    focus_handle: () => handle || {},
     stop_propagation() {},
     sleep: async () => {},
     spawn: (fn) => { log.tasks.push(Promise.resolve().then(() => fn(cx)).catch((e) => log.errors.push(e))); },
   };
-  const { default: Mod } = await import('../../herdr-mod/sodam-herdr-customizer/main.js');
+  const { default: Mod } = await import('../../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/main.js');
   const mod = new Mod();
   mod.init({}, cx);
   const idle = async () => { let seen = -1; while (seen !== log.tasks.length) { seen = log.tasks.length; await Promise.all(log.tasks); } };

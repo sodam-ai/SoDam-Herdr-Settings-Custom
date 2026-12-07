@@ -2,8 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { waitForVerdict } from '../herdr-mod/sodam-herdr-customizer/verdict.js';
-import { safeWrite } from '../herdr-mod/sodam-herdr-customizer/safe-write.js';
+import { waitForVerdict } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/verdict.js';
+import { safeWrite } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/safe-write.js';
 import { makeFs } from './helpers/fake-fs.mjs';
 
 const SETTINGS = '{\r\n  "zoom": 0.8\r\n}\r\n';
@@ -140,6 +140,6 @@ test('옛 방식 verdict(문자열·null)도 그대로 동작한다', async () =
 });
 
 test('verdict.js 는 모드에 없는 setTimeout·setInterval 을 쓰지 않고, 쓰기 함수도 부르지 않는다', () => {
-  const src = readFileSync(new URL('../herdr-mod/sodam-herdr-customizer/verdict.js', import.meta.url), 'utf8').replace(/\/\/.*$/gm, '');
+  const src = readFileSync(new URL('../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/verdict.js', import.meta.url), 'utf8').replace(/\/\/.*$/gm, '');
   assert.doesNotMatch(src, /setTimeout|setInterval|writeTextFile|\.write\(|safeWrite/);
 });

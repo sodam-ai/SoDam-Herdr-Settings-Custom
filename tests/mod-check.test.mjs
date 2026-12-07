@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, basename } from 'node:path';
 
-const MOD = new URL('../herdr-mod/sodam-herdr-customizer/', import.meta.url);
+const MOD = new URL('../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/', import.meta.url);
 const files = readdirSync(MOD).filter((n) => n === 'mod.json' || n.endsWith('.js'));
 const read = (n) => readFileSync(new URL(n, MOD), 'utf8');
 const APP = process.env.HERDR_APP_EXE || join(process.env.LOCALAPPDATA || '', 'Programs', 'herdr-app', 'herdr-app.exe');

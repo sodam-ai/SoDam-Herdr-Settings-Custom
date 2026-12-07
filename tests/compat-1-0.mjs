@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import { tmpdir, homedir } from 'node:os';
 import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { setEntry, removeEntry } from '../herdr-mod/sodam-herdr-customizer/keys-patch.js';
+import { setEntry, removeEntry } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/keys-patch.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const MUX = process.env.CUSTOMIZER_SIBLINGS || resolve(HERE, '..', '..');                    // 형제 폴더들이 모여 있는 곳

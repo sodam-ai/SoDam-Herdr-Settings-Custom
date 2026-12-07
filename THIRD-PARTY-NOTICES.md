@@ -27,7 +27,7 @@
 
 ### 색 값이 코드에도 있는 곳 / Color values that also appear in code
 
-`herdr-mod/sodam-herdr-customizer/accent-theme.js` 의 강조색 6개 중 파랑·보라·초록·청록 4개는 위 테마 파일에 있는 색 값과 같고, 주황·분홍 2개는 그 파일에 없습니다. 색 값 몇 개가 보호 대상인지는 판단하지 않았습니다(법무/전문가 검토 필요).
+`herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/accent-theme.js` 의 강조색 6개 중 파랑·보라·초록·청록 4개는 위 테마 파일에 있는 색 값과 같고, 주황·분홍 2개는 그 파일에 없습니다. 색 값 몇 개가 보호 대상인지는 판단하지 않았습니다(법무/전문가 검토 필요).
 
 Of the 6 accent colors in `accent-theme.js`, 4 (blue, purple, green, teal) equal color values in the theme file above; 2 (orange, pink) are not in it. Whether a few color values are protected has not been judged (legal review required).
 

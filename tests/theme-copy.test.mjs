@@ -3,9 +3,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { THEME_COPY, themeRel, validateThemeText, planThemeCopy, applyThemeCopy, confirmThemeVisible } from '../herdr-mod/sodam-herdr-customizer/theme-copy.js';
-import { previewText } from '../herdr-mod/sodam-herdr-customizer/preview.js';
-import { selfTestHomeId } from '../herdr-mod/sodam-herdr-customizer/selftest.js';
+import { THEME_COPY, themeRel, validateThemeText, planThemeCopy, applyThemeCopy, confirmThemeVisible } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/theme-copy.js';
+import { previewText } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/preview.js';
+import { selfTestHomeId } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/selftest.js';
 import { makeFs } from './helpers/fake-fs.mjs';
 
 const SRC = readFileSync(new URL('./fixtures/atom-one-dark.json', import.meta.url), 'utf8');

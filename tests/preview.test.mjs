@@ -2,9 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { previewEdits, previewText, applyPreview, diffKeys } from '../herdr-mod/sodam-herdr-customizer/preview.js';
-import { setEntry } from '../herdr-mod/sodam-herdr-customizer/keys-patch.js';
-import { emptyOwned, recordEntry, planRevert } from '../herdr-mod/sodam-herdr-customizer/owned.js';
+import { previewEdits, previewText, applyPreview, diffKeys } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/preview.js';
+import { setEntry } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/keys-patch.js';
+import { emptyOwned, recordEntry, planRevert } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/owned.js';
 import { makeFs, herdrLike } from './helpers/fake-fs.mjs';
 
 const KEYS = readFileSync(new URL('./fixtures/keys.current-shape.json', import.meta.url), 'utf8');   // 진짜 keys.json 의 현재 모양(CRLF)
@@ -134,7 +134,7 @@ test('되돌리기(planRevert 결과)도 같은 미리보기·확인을 거친�
 });
 
 test('preview.js 는 파일에 직접 쓰지 않는다(안전 쓰기만 거친다)', () => {
-  const src = readFileSync(new URL('../herdr-mod/sodam-herdr-customizer/preview.js', import.meta.url), 'utf8').replace(/\/\/.*$/gm, '');
+  const src = readFileSync(new URL('../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/preview.js', import.meta.url), 'utf8').replace(/\/\/.*$/gm, '');
   assert.doesNotMatch(src, /writeTextFile|\.write\(/);
   assert.match(src, /safeWrite/);
 });

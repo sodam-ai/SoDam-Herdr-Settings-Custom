@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { setEntry, removeEntry } from '../herdr-mod/sodam-herdr-customizer/keys-patch.js';
+import { setEntry, removeEntry } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/keys-patch.js';
 
 const FIXTURE = readFileSync(new URL('./fixtures/keys.current-shape.json', import.meta.url), 'utf8');
 

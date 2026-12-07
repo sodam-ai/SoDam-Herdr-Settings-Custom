@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { openMod, ATOM, HOME } from './helpers/fake-herdr-ui.mjs';
-import { selfTestHomeId } from '../herdr-mod/sodam-herdr-customizer/selftest.js';
+import { selfTestHomeId } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/selftest.js';
 
 const CHECK_FILE = 'customizer-selftest.tmp';
 const COPY = 'themes/customizer-atom-one-dark-copy.json';
@@ -438,7 +438,7 @@ test('테마 화면 배치: 점검 전 안내와 안전 탭 버튼은 두 만들
 
 test('글자 크기: 도구 화면에 13보다 작은 글자가 없고, 보통 글자는 14다', () => {
   for (const f of ['main.js', 'accent-view.js']) {
-    const src = readFileSync(new URL(`../herdr-mod/sodam-herdr-customizer/${f}`, import.meta.url), 'utf8');
+    const src = readFileSync(new URL(`../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/${f}`, import.meta.url), 'utf8');
     const sizes = [...src.matchAll(/text_size\((\d+(?:\.\d+)?)\)/g)].map((m) => Number(m[1]));
     assert.ok(sizes.length > 0, f);
     assert.deepEqual(sizes.filter((n) => n < 13), [], f);
@@ -483,7 +483,7 @@ test('코덱스 지적(강조색): 허더 목록에 나타나지 않으면 적�
 });
 
 test('코덱스 지적(강조색): 이미 있는 파일도 목록에 없으면 적용 안내 대신 목록에 없다고 알린다', async () => {
-  const { buildAccentTheme } = await import('../herdr-mod/sodam-herdr-customizer/accent-theme.js');
+  const { buildAccentTheme } = await import('../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/accent-theme.js');
   const h = await openMod({ files: { [CHECK_FILE]: trusted('0.1.18'), 'themes/sc-pink.json': buildAccentTheme(ATOM, 'pink') }, hideThemes: (name) => name === 'sc-pink' });
   h.tab('themes');
   h.click('sc-accent-pink');

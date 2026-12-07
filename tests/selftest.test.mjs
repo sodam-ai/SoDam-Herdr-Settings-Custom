@@ -1,8 +1,8 @@
 // 1-2 첫 실행 자가점검 (S4·S5)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { runSelfTest, readSelfTestRecord, makeGate, selfTestHomeId } from '../herdr-mod/sodam-herdr-customizer/selftest.js';
-import { safeWrite } from '../herdr-mod/sodam-herdr-customizer/safe-write.js';
+import { runSelfTest, readSelfTestRecord, makeGate, selfTestHomeId } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/selftest.js';
+import { safeWrite } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/safe-write.js';
 import { makeFs } from './helpers/fake-fs.mjs';
 
 const V = '0.1.16';

@@ -2,10 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { compareOwned, loadDrift } from '../herdr-mod/sodam-herdr-customizer/drift.js';
-import { emptyOwned, recordEntry, serializeOwned } from '../herdr-mod/sodam-herdr-customizer/owned.js';
-import { setEntry } from '../herdr-mod/sodam-herdr-customizer/keys-patch.js';
-import { safetySummary } from '../herdr-mod/sodam-herdr-customizer/view-model.js';
+import { compareOwned, loadDrift } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/drift.js';
+import { emptyOwned, recordEntry, serializeOwned } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/owned.js';
+import { setEntry } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/keys-patch.js';
+import { safetySummary } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/view-model.js';
 import { makeFs } from './helpers/fake-fs.mjs';
 
 const KEYS = readFileSync(new URL('./fixtures/keys.current-shape.json', import.meta.url), 'utf8');   // 진짜 keys.json 의 현재 모양(CRLF)
@@ -108,7 +108,7 @@ test('화면 요약(safetySummary): "기록과 다름"으로 보여 주고, 같�
 });
 
 test('drift.js 는 쓰기 코드를 갖지 않고, main.js 는 keys.json 을 읽어 요약에 넘긴다', () => {
-  const dir = new URL('../herdr-mod/sodam-herdr-customizer/', import.meta.url);
+  const dir = new URL('../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/', import.meta.url);
   const drift = readFileSync(new URL('drift.js', dir), 'utf8').replace(/\/\/.*$/gm, '');
   assert.doesNotMatch(drift, /writeTextFile|\.write\(|safeWrite|saveOwned/);
   const main = readFileSync(new URL('main.js', dir), 'utf8').replace(/\/\/.*$/gm, '');
