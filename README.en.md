@@ -2,13 +2,13 @@
 
 [한국어](README.md) | English · Web documents: [Korean HTML](README.html) | [English HTML](README.en.html)
 
-Document date: 2026-11-30
+Document date: 2026-12-08
 
 > **Please read this first**
 >
 > - This tool is **still in development.** Its license is the **Apache License 2.0** (Copyright 2026 SoDam AI Studio). For cautions about third-party material, trademarks and AI-assisted parts, read [Legal, copyright, license and commercial use](#legal) first.
 > - What works now is **viewing (settings, keybindings, themes), the write check, and creating new theme files.** Changing keybindings, changing tab shapes, and marketplace or plugin installation **do not exist yet.**
-> - **Do not press `Esc` on this tool's screen.** The bottom of the screen says `Esc 닫기` (Esc closes), but the current code does not take keyboard focus when the screen opens. It has not been confirmed whether an `Esc` pressed there can reach the terminal behind it (for example, an AI that is working). To close the screen, [run the open command one more time](#run).
+> - **This tool's screen closes with the `Esc` key.** It was confirmed by eye on Herdr 0.1.20 with one press in an empty tab (2026-12-06). It has not been confirmed whether an `Esc` pressed there can also reach the terminal behind it (for example, an AI that is working). **In a tab where work is running, do not press `Esc`;** [run the open command one more time](#run) to close the screen.
 > - **Do not press `Ctrl+Alt+Shift+Esc`.** It is Herdr's emergency recovery key. It sets aside the screen layout you are viewing and your keybinding file (`keys.json`) and returns to the default screen.
 
 <a id="toc"></a>
@@ -78,7 +78,7 @@ If you are new to computers, read this table first.
 <a id="status"></a>
 ## 3. What works and what does not
 
-"Checked in real Herdr" means a person checked it in the real Herdr (0.1.18) on the development PC.
+"Checked in real Herdr" means a person checked it in the real Herdr (0.1.18 and 0.1.20) on the development PC. The one exception is the 2026-12-07 pink theme check, which an AI assistant did with the owner's permission by operating the real screen with the mouse and taking screenshots. Closing was checked on 0.1.20 only.
 
 | Feature | Built | Checked in real Herdr |
 |---|---|---|
@@ -87,9 +87,10 @@ If you are new to computers, read this table first.
 | Search keybindings | Yes | No separate record of checking it |
 | Write check | Yes | Checked (passed) |
 | Create a theme copy | Yes | Checked (file created, shown in the list) |
-| Create an accent color theme (6 colors) | Yes | **Not checked** (automated tests and temporary environment only) |
-| Apply the new theme and go back to the previous one | You do it in Herdr settings | **Not checked** |
-| Close by running the open command again | Described in the Herdr guide | **Not checked with this tool** |
+| Create an accent color theme (6 colors) | Yes | Checked on 2026-12-07 for **pink only** (Herdr 0.1.20; after the preview, `만들기` (create) made `themes/sc-pink.json`). The other 5 colors: **not checked** (automated tests and temporary environment only) |
+| Apply the new theme and go back to the previous one | You do it in Herdr settings | Checked on 2026-12-07 **with the command** (`herdr-app do app.theme --name sc-pink`, then `--name graphite`). Choosing it **by hand in the Herdr settings screen: not checked** |
+| Close by running the open command again | Described in the Herdr guide | Checked on 2026-12-06 (Herdr 0.1.20). Closing with the same key when you bind a key to open it: checked by the owner on 2026-12-07 (Herdr 0.1.20, empty PowerShell tab) |
+| Close with `Esc` in an empty tab | Herdr closes dialogs | Checked on 2026-12-06 (Herdr 0.1.20). Whether the `Esc` also reaches the terminal behind: **not checked** |
 | A close button on the screen | None | - |
 | Change keybindings or settings | **None** | - |
 | Change tab shapes | **None** | - |
@@ -97,6 +98,10 @@ If you are new to computers, read this table first.
 | Marketplace or plugin installation | **None** | - |
 
 **Note:** the fixes merged on 2026-11-30 (save failure message, handling of special names, emergency recovery key check) were checked with automated tests and the Herdr check in a temporary environment. **They were not checked by eye on a real Herdr screen.**
+
+**Checked on 2026-12-06:** after installing the new version on the development PC, the five tabs (개요·단축키·설정·테마·안전) were seen on Herdr 0.1.20 (no red re-check warning on the theme tab, and the write check pass record shows at the top right). It also closed with one press of `Esc`. **Not checked that day:** creating, applying and reverting accent themes; closing with the same key you connected for opening; another PC; Mac and Linux (part of this is covered by the 2026-12-07 check below).
+
+**Checked on 2026-12-07:** development PC, Herdr 0.1.20. An AI assistant, with the owner's permission, operated the real screen with mouse clicks and took screenshots. On the Themes tab, after pressing pink and reading the preview, pressing `만들기` (create) made one new file, `themes/sc-pink.json` (441 bytes), and the theme list grew from 7 to 8. Compared with `atom-one-dark`, only two values differed: the accent color and the text color on the accent. Applying and reverting were done with the command (`herdr-app do app.theme --name sc-pink`, then `--name graphite`), not in the Herdr settings screen. After applying, the border of the work pane turned pink; after reverting, the saved theme value and the Herdr settings, keybindings and layout state files were the same as before the check. When the theme changed, the open tool dialog closed by itself. The same day the owner also checked closing with the same key, in an empty PowerShell tab. With `Ctrl+Shift+U` bound on this PC to open this tool, pressing it once opened the dialog, and pressing the same key once more closed it. The owner reported that nothing else happened while the dialog was left open. **Not yet checked by eye:** choosing it by hand in the Herdr settings screen; creating the other 5 colors; closing with the same key in a tab where work is running; another PC; Mac and Linux.
 
 <a id="need"></a>
 ## 4. What you need before you start
@@ -106,10 +111,12 @@ If you are new to computers, read this table first.
 | Item | Required? | Description |
 |---|---|---|
 | Windows PC (x86_64) | Required | Development and checks were done on Windows 11 only |
-| Herdr desktop app (`herdr-app`) | Required | The checked version is **0.1.18** |
+| Herdr desktop app (`herdr-app`) | Required | The checked versions are **0.1.18** and **0.1.20** (closing was checked on 0.1.20 only) |
 | Windows PowerShell | Required | Comes with Windows. The checked version is 5.1 |
 | This project folder | Required | See [How to download](#download) |
 | The file `themes/atom-one-dark.json` | Required to create themes | A theme that Herdr ships. Without it, themes cannot be created |
+| Cost | For reference | This project can be downloaded and used free of charge (public repository), under the Apache License 2.0. The official Herdr site (`https://herdr.dev/`) says the app is free and open source (Apache 2.0) (checked on 2026-12-08). Terms can change, so check the official site |
+| Computer specs | For reference | The official Herdr site says Windows x86_64 is supported (checked on 2026-12-08). **No memory or disk-space requirement was found on that site.** The mod files this tool adds to the Herdr settings folder are 19 files, about 126 KB in total. When Herdr installs the mod it also makes 2 description files (`gpui-kit.d.ts`, `jsconfig.json`), so the real folder is larger (seen on the development PC) |
 
 ### What only developers need
 
@@ -155,7 +162,7 @@ The official repository address is `https://github.com/sodam-ai/SoDam-Herdr-Sett
 1. Open the address above in a browser.
 2. Press the green `Code` button and choose `Download ZIP`.
 3. Right-click the downloaded ZIP file and choose to extract it.
-4. In the extracted folder, the place where `README.md` and the `herdr-mod` folder appear together is the **project folder.**
+4. In the extracted folder, the place where `README.md` and the `herdr` folder appear together is the **project folder.**
 
 **With Git**
 
@@ -181,7 +188,7 @@ Copy the whole block below, paste it into the PowerShell window and press `Enter
 
 ```powershell
 if ($env:HERDR_APP_HOME) { Write-Host 'STOP: HERDR_APP_HOME is already set' } else {
-  $src = Join-Path (Get-Location) 'herdr-mod\sodam-herdr-customizer'
+  $src = Join-Path (Get-Location) 'herdr\sodam-herdr-customizer\mods\sodam-herdr-customizer'
   $trial = Join-Path $env:TEMP ('customizer-check-' + [guid]::NewGuid().ToString('N'))
   $trialMod = Join-Path $trial 'mods\sodam-herdr-customizer'
   New-Item -ItemType Directory -Path $trialMod | Out-Null
@@ -230,7 +237,7 @@ herdr-app do mod.open --name sodam-herdr-customizer
 ```
 
 4. When the "허더 커스터마이저" screen appears in Herdr, click the tabs at the top (개요 Overview, 단축키 Keys, 설정 Settings, 테마 Themes, 안전 Safety) and look around.
-5. To close it, run **the same command as in step 3 once more.** Check with your eyes that the screen closed. Do not press `Esc`.
+5. To close it, run **the same command as in step 3 once more.** Check with your eyes that the screen closed. In the empty tab you are looking at, one press of `Esc` also closes it. Do not press `Esc` in a tab where work is running.
 
 <a id="run"></a>
 ## 8. How to run it (open and close)
@@ -240,13 +247,17 @@ herdr-app do mod.open --name sodam-herdr-customizer
 | Open | `herdr-app do mod.open --name sodam-herdr-customizer` |
 | Close | Run the same command one more time |
 
-- The Herdr guide says that running `mod.open` again closes it. **There is no record yet of actually checking this close action with this tool.**
-- If it does not close, do not press `Esc` and do not repeat the command many times. See [Troubleshooting](#trouble).
+- The Herdr guide says that running `mod.open` again closes it. On 2026-12-06 this tool was opened and closed with the same command (checked through `overlays` in `herdr-app status`, Herdr 0.1.20). On 2026-12-07 the owner checked that, with `Ctrl+Shift+U` bound to open this tool on this PC, pressing the same key once more on the open dialog closes it (empty PowerShell tab, Herdr 0.1.20). **It was not tested in a tab where work is running, so in such a tab run the open command again to close it.**
+- If it does not close, do not repeat the command many times. See [Troubleshooting](#trouble).
 - Installing does not add any button to the Herdr screen. It also does not connect any shortcut to open the tool.
 - Opening it by name from Herdr's command palette has not been confirmed.
 
 <a id="use"></a>
 ## 9. How to use it
+
+![The Overview tab of Herdr Customizer. At the top are the title, a 'does not change existing settings' label and five tabs (Overview, Keys, Settings, Themes, Safety); the body shows Herdr 0.1.20 and the number of keybindings and settings. The screen text is Korean](herdr/sodam-herdr-customizer/preview.png)
+
+*Figure. The Overview tab of this tool (a screen captured directly on the development PC with Herdr 0.1.20). The numbers are from that PC and may differ on your screen. The text on the screen is Korean only.*
 
 ### 9-1. Top of the screen
 
@@ -311,7 +322,7 @@ The order is as follows.
 
 ### 9-7. Applying the new theme and going back
 
-You apply it **yourself in the Herdr settings screen.** The apply and restore steps below **have not been checked in real Herdr yet.**
+You apply it **yourself in the Herdr settings screen.** Applying and reverting the same theme with the command `herdr-app do app.theme --name <name>` was checked on 2026-12-07, but the steps below for **choosing it by hand in the Herdr settings screen have not been checked in real Herdr yet.**
 
 1. Before choosing, **write down the name of the theme currently selected.**
 2. In the `Look` screen of Herdr settings, where the theme pictures are grouped, choose the new theme under the `Dark` heading. The name may appear with a space, such as `sc pink`.
@@ -323,7 +334,7 @@ You apply it **yourself in the Herdr settings screen.** The apply and restore st
 herdr-app do app.theme --name graphite
 ```
 
-`graphite` is a dark theme included in Herdr. This command **really changes the theme.** It has never been run and checked in this tool's situation.
+`graphite` is a dark theme included in Herdr. This command **really changes the theme.** On 2026-12-07, after applying `sc-pink`, this command was used to go back to `graphite`, and the saved value returned to the original (Herdr 0.1.20; the original dark theme on this PC was `graphite`). When the theme changed, the open tool dialog closed by itself.
 
 ### 9-8. Creating a theme copy (experimental)
 
@@ -437,6 +448,19 @@ When the Herdr app itself is updated, you must **run the write check again** on 
 The first release is **v0.1.0** (2026-11-30, pre-release). The mod files contain no version number; versions are told apart by the release name. Below is a summary by date. Click a title to expand it.
 
 <details>
+<summary>2026-12-06 ~ 12-08 · folder layout change, screen checks, documents and checks (after v0.1.0; no new release as of 2026-12-08)</summary>
+
+- Moved the mod folder to the Herdr gallery layout (`herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/`) (12-06). The old `herdr-mod` folder is no longer used.
+- Added the Herdr gallery brief (`RECIPE.md`, `RECIPE.en.md`) and a screen picture (`preview.png`), and added an automated test that guards the folder layout.
+- Added a test that guards closing with `Esc`. Decided not to change the screen focus code (12-06).
+- On 12-06, on the development PC with Herdr 0.1.20, confirmed by eye that all five tabs show and that `Esc` closes the screen.
+- On 12-07, confirmed creating the pink accent theme, applying and reverting it with a command, and closing with the same key that opens the tool (see [section 3](#status)).
+- On 12-08, ran an in-house pre-release check (see [section 17](#security)). The mod code was not changed during this check.
+- Added cost and computer-spec notes and a screen picture to the README, and compared `LICENSE` with the official text again, recording it in [20-1](#legal).
+
+</details>
+
+<details>
 <summary>2026-11-30 · v0.1.0 pre-release: fixes merged, checks, license chosen</summary>
 
 - Made the first release, **v0.1.0,** as a pre-release.
@@ -487,7 +511,9 @@ The first release is **v0.1.0** (2026-11-30, pre-release). The mod files contain
 |---|---|
 | `README.md`, `README.en.md` | User guide (Korean, English) |
 | `README.html`, `README.en.html` | Web documents with the same content. Double-click to open in a browser |
-| `herdr-mod/sodam-herdr-customizer/` | The 19 mod files to install (18 `.js` files + `mod.json`) |
+| `herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/` | The 19 mod files to install (18 `.js` files + `mod.json`) |
+| `herdr/sodam-herdr-customizer/RECIPE.md`, `RECIPE.en.md` | The brief for sharing the mod through Herdr (so it can be rebuilt from scratch) |
+| `herdr/sodam-herdr-customizer/preview.png` | The preview picture for sharing |
 | `tests/` | Automated test code and test data |
 | `package.json` | Settings for development test commands |
 | `LICENSE` | The license of this project (Apache License 2.0) |
@@ -607,6 +633,8 @@ Sending over the internet: none in the mod code
 | No overwriting existing files; one save at a time | Disk test in a temporary folder (imitating how Herdr saves) |
 | Theme file format and size check | Automated tests, unusual input tests |
 
+**In-house pre-release check on 2026-12-08:** all 270 automated tests (`npm test`) passed with 0 failures (run twice), and the 77 compatibility tests with sibling tools (`npm run test:compat`) also passed. A new search of the mod code found no network access, program execution or dynamic code execution calls (the remaining matches are only text-pattern functions and the Herdr screen's asynchronous task start, which do not run programs). A search of the repository files and change history found nothing shaped like a password, token or private key, and there are no `.env`, key or certificate files. The mod code was not changed during this check, and the real Herdr settings folder was the same before and after.
+
 This was an **in-house review**, not an external security audit or certification.
 
 ### Known limits and risks
@@ -616,7 +644,7 @@ This was an **in-house review**, not an external security audit or certification
 - There is no audit log (a record of who changed what and when).
 - Error messages may show folder paths on your PC, including your user name. Check before sharing your screen.
 - A folder installed before the code fixed on 2026-11-30 has the old code. See [How to update](#update).
-- If the values Herdr reports are abnormally empty, part of the screen can stop. According to Herdr's type definitions this should not happen, and no real occurrence has been confirmed.
+- If the values Herdr reports are abnormally empty, part of the screen can stop. According to Herdr's type definitions this should not happen, and no real occurrence has been confirmed. On 2026-12-08, passing a list that contains a `null` item directly to the keybinding and theme calculations made them throw an error (reproduced; not fixed, kept as a pending improvement).
 
 <a id="trouble"></a>
 ## 18. Troubleshooting
@@ -633,7 +661,7 @@ This was an **in-house review**, not an external security audit or certification
 | `STOP: run step 6-1 first in this window` | Run 6-2 in the same window right after 6-1 |
 | `check passed` does not appear | Do not copy; stop. Write down your Herdr version and the error text |
 | The screen does not open | Check `errors` in `herdr-app status`. Check that the installed folder is named `sodam-herdr-customizer` |
-| The screen does not close | Do not press `Esc`. Do not keep repeating the command. Check what is open in `overlays` in `herdr-app status`. Before quitting Herdr, check your work in progress |
+| The screen does not close | Do not keep repeating the command. In an empty tab you can press `Esc` once (not in a tab where work is running). Check what is open in `overlays` in `herdr-app status`. Before quitting Herdr, check your work in progress |
 | You pressed `Esc` by mistake | Check that work in the terminal behind was not stopped |
 | You pressed `Ctrl+Alt+Shift+Esc` by mistake | Check whether files with `.reset-time` in their name appeared in the Herdr home folder. Your previous layout and `keys.json` were set aside under those names. Do not delete them |
 
@@ -709,7 +737,7 @@ This tool does not call any AI service and does not ask for an API key. Fees for
 
 **Q. Can I use it together with Session Keeper and Orchestration?**
 
-This tool does not change those tools' keybinding lines. On 2026-11-30, 77 automated compatibility checks passed, but they need to be run again if either project changes afterwards.
+This tool does not change those tools' keybinding lines. On 2026-11-30 and 2026-12-08, 77 automated compatibility checks passed, but they need to be run again if either project changes afterwards.
 
 **Q. May I use it for company work or in a service I sell?**
 
@@ -761,7 +789,7 @@ If you meet the conditions of the Apache License 2.0, the code and documents of 
 | Herdr | The `LICENSE`, `THIRD-PARTY-NOTICES` and privacy notice of the version you use. Herdr's license is separate from this project's license |
 | AI tools and models used together in Herdr (for example Claude Code, Codex) | Pricing plan, usage limits, commercial use terms, and how your input is processed or used for training |
 | Other external services, APIs and SDKs | This tool's code calls no external API. If one is added later, check its terms and fees |
-| Fonts, icons, images, video and audio | This repository has no such files. If you add them or use them in promotion, check each license. For fonts and icons that Herdr provides, check Herdr's notices |
+| Fonts, icons, images, video and audio | This repository has no font, icon, video or audio files; the only image is one `preview.png` (a screenshot of the screen of this tool). If you add them or use them in promotion, check each license. For fonts and icons that Herdr provides, check Herdr's notices |
 | Color material and trademarks | 20-3, 20-4 |
 | Code and documents made with AI help | 20-2 |
 
@@ -772,6 +800,7 @@ If you meet the conditions of the Apache License 2.0, the code and documents of 
 - Full text: [LICENSE](LICENSE)
 - Applies to: the parts of the code and documents of this repository **in which copyright is recognized.** The **third-party material** in 20-3 below follows **its own terms.**
 - The files in the `licenses/` folder are copies of **third-party** licenses.
+- **Text comparison, 2026-12-08:** `LICENSE` was compared line by line with the official Apache text (`https://www.apache.org/licenses/LICENSE-2.0.txt`). The only difference is that the appendix line `Copyright [yyyy] [name of copyright owner]` is filled in as `Copyright 2026 SoDam AI Studio`; the terms are identical. `licenses/Apache-2.0.txt` differs from the official text only by one blank line at the very beginning (the copy lacks that line; the rest is identical).
 - Apache 2.0 includes a patent license (section 3), which ends if you file a lawsuit claiming that this work infringes a patent. See the original text for the exact conditions.
 
 ### 20-2. AI assistance and copyright
@@ -857,7 +886,7 @@ Under sections 7 and 8 of LICENSE, this work is provided **AS IS,** without warr
 
 **Should Have**
 
-- [ ] Check theme apply and restore in real Herdr
+- [ ] Check choosing, applying and restoring a theme by hand in the Herdr settings screen (checked with the command on 2026-12-07)
 - [ ] Marketplace and plugin packaging, with install, remove and reinstall tests
 
 **Could Have**

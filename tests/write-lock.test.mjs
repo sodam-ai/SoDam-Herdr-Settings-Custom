@@ -3,9 +3,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { planThemeCopy, applyThemeCopy, THEME_COPY, themeRel } from '../herdr-mod/sodam-herdr-customizer/theme-copy.js';
-import { performWriteCheck } from '../herdr-mod/sodam-herdr-customizer/write-check.js';
-import { safeWrite } from '../herdr-mod/sodam-herdr-customizer/safe-write.js';
+import { planThemeCopy, applyThemeCopy, THEME_COPY, themeRel } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/theme-copy.js';
+import { performWriteCheck } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/write-check.js';
+import { safeWrite } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/safe-write.js';
 import { makeFs } from './helpers/fake-fs.mjs';
 
 const V = '0.1.18';

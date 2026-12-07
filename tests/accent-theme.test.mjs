@@ -2,11 +2,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ACCENTS, contrastRatio, inkFor, accentThemeName, buildAccentTheme, planAccentTheme, applyAccentTheme, isToolThemeName, MIN_ACCENT_CONTRAST } from '../herdr-mod/sodam-herdr-customizer/accent-theme.js';
-import { validateThemeText, themeRel, applyNewThemeFile } from '../herdr-mod/sodam-herdr-customizer/theme-copy.js';
-import { previewText } from '../herdr-mod/sodam-herdr-customizer/preview.js';
-import { performWriteCheck } from '../herdr-mod/sodam-herdr-customizer/write-check.js';
-import { TOOL_THEME_FILES } from '../herdr-mod/sodam-herdr-customizer/paths.js';
+import { ACCENTS, contrastRatio, inkFor, accentThemeName, buildAccentTheme, planAccentTheme, applyAccentTheme, isToolThemeName, MIN_ACCENT_CONTRAST } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/accent-theme.js';
+import { validateThemeText, themeRel, applyNewThemeFile } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/theme-copy.js';
+import { previewText } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/preview.js';
+import { performWriteCheck } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/write-check.js';
+import { TOOL_THEME_FILES } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/paths.js';
 import { makeFs } from './helpers/fake-fs.mjs';
 
 const SRC = readFileSync(new URL('./fixtures/atom-one-dark.json', import.meta.url), 'utf8');

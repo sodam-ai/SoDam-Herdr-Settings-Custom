@@ -1,8 +1,8 @@
 // 1-5 프로필 내보내기·불러오기 (P2) + 불러올 때 위험 항목 차단 (S11)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseProfile, buildProfile, keyEdits, PROFILE_FORMAT } from '../herdr-mod/sodam-herdr-customizer/profile.js';
-import { classifyAction, containsPath } from '../herdr-mod/sodam-herdr-customizer/rules.js';
+import { parseProfile, buildProfile, keyEdits, PROFILE_FORMAT } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/profile.js';
+import { classifyAction, containsPath } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/rules.js';
 
 const wrap = (body) => JSON.stringify({ format: PROFILE_FORMAT, v: 1, ...body });
 const GOOD = { keys: { global: { 'alt-shift-y': 'tab.new', 'ctrl-alt-9': 'space.select:9' }, terminal: { 'ctrl-shift-c': 'terminal.copy' } }, settings: { zoom: 0.8, sounds: { enabled: true }, font_ligatures: false, theme: 'graphite' } };

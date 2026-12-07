@@ -2,9 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { emptyOwned, parseOwned, serializeOwned, recordEntry, forgetEntry, nextSlot, planRevert, checkEditable, loadOwned, saveOwned } from '../herdr-mod/sodam-herdr-customizer/owned.js';
-import { setEntry } from '../herdr-mod/sodam-herdr-customizer/keys-patch.js';
-import { safeWrite } from '../herdr-mod/sodam-herdr-customizer/safe-write.js';
+import { emptyOwned, parseOwned, serializeOwned, recordEntry, forgetEntry, nextSlot, planRevert, checkEditable, loadOwned, saveOwned } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/owned.js';
+import { setEntry } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/keys-patch.js';
+import { safeWrite } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/safe-write.js';
 import { makeFs, herdrLike } from './helpers/fake-fs.mjs';
 
 const KEYS = readFileSync(new URL('./fixtures/keys.current-shape.json', import.meta.url), 'utf8');   // 진짜 keys.json 의 현재 모양(CRLF)

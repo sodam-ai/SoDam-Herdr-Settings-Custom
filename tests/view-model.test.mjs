@@ -2,8 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { settingRows, keyGroups, keyTotals, themeRows, safetySummary, keyLabel, formatValue, ALLOWED_WRITES } from '../herdr-mod/sodam-herdr-customizer/view-model.js';
-import { serializeOwned, recordEntry, emptyOwned } from '../herdr-mod/sodam-herdr-customizer/owned.js';
+import { settingRows, keyGroups, keyTotals, themeRows, safetySummary, keyLabel, formatValue, ALLOWED_WRITES } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/view-model.js';
+import { serializeOwned, recordEntry, emptyOwned } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/owned.js';
 
 // 진짜 keys.json 현재 모양을 허더의 keys() 모양({section, keys, action})으로 펼친다
 const FIX = JSON.parse(readFileSync(new URL('./fixtures/keys.current-shape.json', import.meta.url), 'utf8'));
@@ -142,6 +142,6 @@ test('점검 문구: 허더가 업데이트돼 다시 점검해야 하면 이전
 });
 
 test('읽기 전용: 이 파일에는 쓰기 코드가 없다', () => {
-  const src = readFileSync(new URL('../herdr-mod/sodam-herdr-customizer/view-model.js', import.meta.url), 'utf8');
+  const src = readFileSync(new URL('../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/view-model.js', import.meta.url), 'utf8');
   assert.doesNotMatch(src, /writeTextFile|\.write\(|safeWrite|exec\(/);
 });

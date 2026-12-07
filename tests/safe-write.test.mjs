@@ -1,7 +1,7 @@
 // 1-3 백업 → 쓰기 → 검증 → 원복 (S3·S4·S5) — 가짜 파일 시스템에서만 시험한다
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { safeWrite } from '../herdr-mod/sodam-herdr-customizer/safe-write.js';
+import { safeWrite } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/safe-write.js';
 import { makeFs, herdrLike } from './helpers/fake-fs.mjs';
 
 const SETTINGS = '{\r\n  "zoom": 0.8,\r\n  "sounds": {\r\n    "enabled": true\r\n  }\r\n}\r\n';

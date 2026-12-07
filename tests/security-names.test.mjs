@@ -2,9 +2,9 @@
 // 그리고 비상 복구 키는 적는 순서·별칭이 달라도 프로필로 바꿀 수 없어야 한다.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseProfile } from '../herdr-mod/sodam-herdr-customizer/profile.js';
-import { settingRows, keyGroups } from '../herdr-mod/sodam-herdr-customizer/view-model.js';
-import { diffKeys } from '../herdr-mod/sodam-herdr-customizer/preview.js';
+import { parseProfile } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/profile.js';
+import { settingRows, keyGroups } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/view-model.js';
+import { diffKeys } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/preview.js';
 
 const NAMES = ['__proto__', 'constructor', 'toString', 'valueOf', 'hasOwnProperty', 'isPrototypeOf', '__defineGetter__'];
 const profile = (body) => `{"format":"sodam-herdr-customizer-profile","v":1,${body}}`;   // 글자로 만든다: 객체로 만들면 __proto__ 가 사라진다

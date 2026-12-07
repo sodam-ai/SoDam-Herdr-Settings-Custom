@@ -2,7 +2,7 @@
 // 진짜 설정 폴더는 건드리지 않는다. 가짜 파일 시스템(tests/helpers/fake-fs.mjs)에서만 시험한다(D1).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { performWriteCheck } from '../herdr-mod/sodam-herdr-customizer/write-check.js';
+import { performWriteCheck } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/write-check.js';
 import { makeFs } from './helpers/fake-fs.mjs';
 
 const V = '0.1.16';

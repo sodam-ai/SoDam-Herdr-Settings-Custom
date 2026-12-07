@@ -3,7 +3,7 @@
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
-  "description": "개발용 시험 실행 설정. 허더 모드 자체(herdr-mod/)는 Node 없이 동작한다.",
+  "description": "개발용 시험 실행 설정. 허더 모드 자체(herdr/sodam-herdr-customizer/mods/)는 Node 없이 동작한다.",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "test:compat": "node tests/compat-1-0.mjs"

@@ -1,7 +1,7 @@
 // 1-1 허용 파일 목록과 경로 검사 (S1·S2·P1·P3)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizePath, relativeTo, classifyRel, checkWritePath, checkReadPath, homePath } from '../herdr-mod/sodam-herdr-customizer/paths.js';
+import { normalizePath, relativeTo, classifyRel, checkWritePath, checkReadPath, homePath } from '../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/paths.js';
 
 // 서로 다른 모양의 "설정 폴더"에서 같은 결과가 나와야 한다(P1·P4): 드라이브 문자, 폴더 이름, 역슬래시, 맥/리눅스 모양
 const HOMES = [
@@ -112,7 +112,7 @@ test('normalizePath / relativeTo / classifyRel 기본', () => {
 
 test('P1·P3: 코드에 절대 경로·OS 분기가 없다', async () => {
   const { readFileSync, readdirSync } = await import('node:fs');
-  const dir = new URL('../herdr-mod/sodam-herdr-customizer/', import.meta.url);
+  const dir = new URL('../herdr/sodam-herdr-customizer/mods/sodam-herdr-customizer/', import.meta.url);
   for (const f of readdirSync(dir).filter((n) => n.endsWith('.js'))) {
     const text = readFileSync(new URL(f, dir), 'utf8');
     assert.doesNotMatch(text, /[A-Za-z]:[\\/](Users|AI-Tool|Windows)|\/home\/|\/Users\//, `${f}: 절대 경로`);
